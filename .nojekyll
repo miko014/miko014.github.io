@@ -1,0 +1,1 @@
+Tells GitHub Pages to serve files as-is (no Jekyll), so .well-known/assetlinks.json is published.
