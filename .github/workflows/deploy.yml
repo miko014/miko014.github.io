@@ -1,0 +1,37 @@
+name: Deploy BRT site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'zip')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack site files
+        run: |
+          set -e
+          zipfile=$(ls -1 *.zip | head -1)
+          echo "Using $zipfile"
+          unzip -o "$zipfile" -d _src
+          rm -rf brt-day brt-night .well-known
+          cp -r _src/brt-day _src/brt-night .
+          cp -r _src/.well-known .
+          rm -rf _src
+          rm -f *.zip
+
+      - name: Commit site files
+        run: |
+          set -e
+          git config user.name "miko014"
+          git config user.email "mbmedo13@gmail.com"
+          git add -A
+          git commit -m "Deploy BRT site" || echo "nothing to commit"
+          git push
