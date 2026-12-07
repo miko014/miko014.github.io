@@ -1,12 +1,8 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.mohamed.brt",
-      "sha256_cert_fingerprints": [
-        "PASTE_SHA256_CERT_FINGERPRINT_FROM_PWABUILDER_OR_KEYTOOL"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.mohamed.brt",
+        "sha256_cert_fingerprints": ["72:89:95:D8:43:FB:46:17:6D:BF:BA:95:D8:9F:90:5B:25:25:6B:45:CC:EE:8C:36:83:F2:E2:C3:1D:39:9D:44"]
+      }
+    }]
