@@ -393,6 +393,17 @@ body.trip-active{overflow:hidden}
 .tp-sheet .chip.end{background:var(--amber);color:var(--amber-ink)}
 .tp-sheet .chip.est{background:var(--amber-soft);color:#8a5a00;border:1px solid var(--amber-line)}
 
+/* ===== تنويه المواعيد المؤقتة + المحطات خارج الخدمة ===== */
+.hours-strip{display:flex;gap:10px;align-items:flex-start;background:var(--amber-soft);border:1px solid var(--amber-line);
+  border-radius:var(--r-md);padding:11px 13px;margin-bottom:14px}
+.hours-strip .ic{color:#8a5a00;margin-top:3px}
+.hours-strip b{display:block;font-size:.87rem;font-weight:800;color:#6b4700;line-height:1.55}
+.hours-strip span{display:block;font-size:.78rem;color:#7a5a13;line-height:1.65;margin-top:2px}
+.oos-badge{display:inline-block;background:#fdeceb;color:#a11a12;border:1px solid #f2c2bd;font-size:.63rem;
+  font-weight:800;padding:0 7px;border-radius:999px;white-space:nowrap;margin-inline-start:6px;line-height:1.8;vertical-align:middle}
+.station-card.is-oos{border-color:#f2c2bd}
+.station-card.is-oos .station-num{background:#fdeceb;color:#a11a12}
+.tp-sheet .chip.oos{background:#fdeceb;color:#a11a12;border:1px solid #f2c2bd}
 </style>
 </head>
 <body>
@@ -401,6 +412,7 @@ body.trip-active{overflow:hidden}
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.4 5H14a3.6 3.6 0 0 1 0 7.2h-4a3.6 3.6 0 0 0 0 7.2h5.6" stroke-dasharray="3 2.6"/></symbol>
   <symbol id="i-stations" viewBox="0 0 24 24"><path d="M11 3.5v17"/><circle cx="11" cy="6.5" r="2"/><circle cx="11" cy="12" r="2"/><circle cx="11" cy="17.5" r="2"/><path d="M15 6.5h5M15 12h5M15 17.5h5"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.6"/><path d="M12 7.6h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.4 2.1"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"/></symbol>
   <symbol id="i-heart-solid" viewBox="0 0 24 24"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.6-5.5-6.6-10.5A6.6 6.6 0 0 1 12 4a6.6 6.6 0 0 1 6.6 6.5C18.6 15.5 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.5"/></symbol>
@@ -443,6 +455,14 @@ body.trip-active{overflow:hidden}
 <main>
   <!-- HOME / PLANNER -->
   <section id="view-home" class="view active">
+
+    <div class="hours-strip" role="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+      <div>
+        <b>المواعيد حاليًا مؤقتة: من ٦ ص حتى ١٠ م</b>
+        <span>لحين استكمال المحطات الباقية. خارج الخدمة حاليًا: زهراء المعادي، الأوتوستراد، المنصورية، زويل، المتحف المصري الكبير (الاتنين الأخيرين لسه مش في قايمة التطبيق).</span>
+      </div>
+    </div>
 
     <div class="hero">
       <div>
@@ -751,6 +771,11 @@ body.trip-active{overflow:hidden}
       { id: 30, name: "صن كابيتال", area: "مجمع النقل — تقاطع الفيوم", lat: 29.9470753, lon: 31.0990984, src: "g" }
     ];
 
+    // محطات خارج الخدمة حاليًا (بوستر MEDC) — مطابقة بالاسم لقايمة التطبيق
+    const OOS_IDS = [19, 21, 29]; // زهراء المعادي، الأوتوستراد، المنصورية
+    const isOOS = s => !!s && OOS_IDS.indexOf(s.id) !== -1;
+    const oosBadge = s => isOOS(s) ? '<span class="oos-badge">خارج الخدمة</span>' : '';
+
     // count = عدد المحطات بما فيها الركوب والنزول
     // مثال: المرج (7) → الطالبية (27) = 21
     function calcFare(count) {
@@ -942,11 +967,11 @@ body.trip-active{overflow:hidden}
       stations.forEach(s => {
         const match = !q || s.name.includes(q) || s.area.includes(q) || String(s.id) === q;
         const card = document.createElement("div");
-        card.className = "station-card" + (match ? "" : " hidden");
+        card.className = "station-card" + (match ? "" : " hidden") + (isOOS(s) ? " is-oos" : "");
         card.innerHTML = `
           <div class="station-num">${s.id}</div>
           <div class="station-info">
-            <h3>${s.name}</h3>
+            <h3>${s.name}${oosBadge(s)}</h3>
             <p>${s.area}</p>
             ${mapLink(s)}
           </div>
@@ -1146,9 +1171,9 @@ body.trip-active{overflow:hidden}
         const pct = Math.round(k / last * 100);
         $("tpFill").style.width = pct + "%"; $("tpBus").style.right = (k / last * 100) + "%";
         const arrivedHere = dist !== null && dist <= ARRIVE_M;
-        $("tpPrev").innerHTML = `<small>جاي من</small><b>${k > 0 ? nm(p[k-1]) : "— (بداية الرحلة)"}</b>`;
-        $("tpCur").innerHTML = `<small>${trip.done ? "وصلت" : arrivedHere ? "<svg class='ic ic-sm' aria-hidden='true'><use href='#i-check'/></svg> وصلت محطة" : trip.gotFix ? "أنا عند" : "أنا في (البداية)"}</small><b>${nm(p[k])}</b>`;
-        $("tpNext").innerHTML = `<small>${k === last ? "الوصول" : "رايح على"}</small><b>${k < last ? nm(p[k+1]) : "انتهت الرحلة"}</b>`;
+        $("tpPrev").innerHTML = `<small>جاي من</small><b>${k > 0 ? nm(p[k-1]) : "— (بداية الرحلة)"}</b>${k > 0 ? oosBadge(p[k-1]) : ""}`;
+        $("tpCur").innerHTML = `<small>${trip.done ? "وصلت" : arrivedHere ? "<svg class='ic ic-sm' aria-hidden='true'><use href='#i-check'/></svg> وصلت محطة" : trip.gotFix ? "أنا عند" : "أنا في (البداية)"}</small><b>${nm(p[k])}</b>${oosBadge(p[k])}`;
+        $("tpNext").innerHTML = `<small>${k === last ? "الوصول" : "رايح على"}</small><b>${k < last ? nm(p[k+1]) : "انتهت الرحلة"}</b>${k < last ? oosBadge(p[k+1]) : ""}`;
         $("tpLeft").textContent = last - k; $("tpEta").textContent = calcTime(last - k + 1); $("tpPct").textContent = pct + "٪";
         $("tpMsg").textContent = trip.warn || (p[k].src === "e" ? "موقع المحطة دي تقديري، فالتحديد ممكن يبعد." : (dist !== null ? "أقرب محطة بعد " + fmtDist(dist) : ""));
         $("tpState").textContent = trip.done ? "انتهت" : trip.tracking ? (trip.gotFix ? "التتبع شغال" : "بحدد موقعك...") : "التتبع واقف";
@@ -1208,7 +1233,7 @@ body.trip-active{overflow:hidden}
       var mins = calcTime(j - k + 1);
       html += '<div class="ahead-row' + (j === last ? ' is-end' : '') + '">' +
         '<span class="ahead-num">' + st.id + '</span>' +
-        '<span class="ahead-name">' + st.name + (st.src === 'e' ? ' (تقديري)' : '') + '</span>' +
+        '<span class="ahead-name">' + st.name + (st.src === 'e' ? ' (تقديري)' : '') + (isOOS(st) ? ' <span class="oos-badge">خارج الخدمة</span>' : '') + '</span>' +
         '<span class="ahead-meta">' + mins + ' د · ' + fmtDist(cum) + '</span></div>';
     }
     var rest = last - (k + n);
@@ -1237,6 +1262,7 @@ body.trip-active{overflow:hidden}
       if (i === k) chips += '<span class="chip cur">أنا هنا</span>';
       if (i === last) chips += '<span class="chip end">الوصول</span>';
       if (st.src === 'e') chips += '<span class="chip est">تقديري</span>';
+      if (isOOS(st)) chips += '<span class="chip oos">خارج الخدمة</span>';
       html += '<div class="tp-row ' + (i < k ? 'is-done' : i === k ? 'is-cur' : 'is-next') + '">' +
         '<span class="tp-row-num">' + st.id + '</span>' +
         '<span class="tp-row-name">' + st.name + chips + '</span></div>';
