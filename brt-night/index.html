@@ -322,6 +322,17 @@ footer a{font-weight:800}
 .ahead-row.is-end .ahead-meta{background:rgba(0,0,0,.3);color:var(--amber)}
 .ahead-more{font-size:.7rem;color:var(--muted);text-align:center;margin-top:2px}
 
+/* ===== تنويه المواعيد المؤقتة + المحطات خارج الخدمة ===== */
+.hours-strip{display:flex;gap:10px;align-items:flex-start;background:var(--amber-soft);border:1px solid var(--amber-line);
+  border-radius:var(--r-md);padding:12px 13px;margin-bottom:13px}
+.hours-strip .ic{color:var(--amber);margin-top:3px}
+.hours-strip b{display:block;font-size:.87rem;font-weight:800;color:#ffe9ae;line-height:1.55}
+.hours-strip span{display:block;font-size:.78rem;color:#d9c58a;line-height:1.65;margin-top:2px}
+.oos-tag{display:inline-block;background:rgba(255,122,107,.14);color:#ff7a6b;border:1px solid rgba(255,122,107,.4);
+  font-size:.63rem;font-weight:800;border-radius:999px;padding:0 8px;margin-inline-start:6px;line-height:1.8;white-space:nowrap}
+.st-item.is-oos{border-color:rgba(255,122,107,.35)}
+.st-item.is-oos .st-num{background:rgba(255,122,107,.14);color:#ff7a6b}
+.chip.oos{background:rgba(255,122,107,.14);color:#ff7a6b;border:1px solid rgba(255,122,107,.4)}
 </style>
 </head>
 <body>
@@ -333,6 +344,7 @@ footer a{font-weight:800}
   <symbol id="b-heart-solid" viewBox="0 0 24 24"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="b-pin" viewBox="0 0 24 24"><path d="M12 21s-6.6-5.5-6.6-10.5A6.6 6.6 0 0 1 12 4a6.6 6.6 0 0 1 6.6 6.5C18.6 15.5 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.5"/></symbol>
   <symbol id="b-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></symbol>
+  <symbol id="b-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.4 2.1"/></symbol>
   <symbol id="b-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 6.8"/></symbol>
   <symbol id="b-list" viewBox="0 0 24 24"><path d="M11 4v16"/><circle cx="11" cy="7" r="2"/><circle cx="11" cy="12" r="2"/><circle cx="11" cy="17" r="2"/><path d="M15 7h5M15 12h5M15 17h5"/></symbol>
   <symbol id="b-tools" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.3M12 18.8v2.3M4.6 12H2.3M21.7 12h-2.3M6.4 6.4 4.8 4.8M19.2 19.2l-1.6-1.6M17.6 6.4l1.6-1.6M4.8 19.2l1.6-1.6"/></symbol>
@@ -356,6 +368,13 @@ footer a{font-weight:800}
   <main>
     <!-- ===== HOME ===== -->
     <section class="view on" id="view-home">
+      <div class="hours-strip" role="note">
+        <svg class="ic" aria-hidden="true"><use href="#b-clock"/></svg>
+        <div>
+          <b>المواعيد حاليًا مؤقتة: من ٦ ص حتى ١٠ م</b>
+          <span>لحين استكمال المحطات الباقية. خارج الخدمة حاليًا: زهراء المعادي، الأوتوستراد، المنصورية، زويل، المتحف المصري الكبير (الاتنين الأخيرين لسه مش في قايمة التطبيق).</span>
+        </div>
+      </div>
       <div class="hero">
         <h1>رحلتك على <b>الدائري</b> من غير حسابات</h1>
         <p>اختار وجهتك، وسيب علينا أقرب محطة ليك ومتابعة رحلتك محطة بمحطة لحد ما توصل.</p>
@@ -613,6 +632,11 @@ const STATIONS = [
   { id: 29, name: "المنصورية", area: "المنصورية", lat: 29.95118, lon: 31.12707, src: "e" },
   { id: 30, name: "صن كابيتال", area: "مجمع النقل — تقاطع الفيوم", lat: 29.9470753, lon: 31.0990984, src: "g" }
 ];
+
+/* محطات خارج الخدمة حاليًا (بوستر MEDC) — مطابقة بالاسم لقايمة التطبيق */
+const OOS_IDS = [19, 21, 29]; // زهراء المعادي، الأوتوستراد، المنصورية
+const isOOS = s => !!s && OOS_IDS.indexOf(s.id) !== -1;
+const oosBadge = s => isOOS(s) ? '<span class="oos-tag">خارج الخدمة</span>' : '';
 const ARRIVE_M = 150;      // مسافة اعتبار الوصول للمحطة (متر)
 const FAR_M = 3000;        // أبعد من كده يعتبر خارج المسار
 const $ = id => document.getElementById(id);
@@ -677,9 +701,9 @@ function renderStations(filter){
   STATIONS.forEach(s => {
     const match = !q || s.name.includes(q) || s.area.includes(q) || String(s.id) === q;
     const el = document.createElement("div");
-    el.className = "st-item" + (match ? "" : " hide");
+    el.className = "st-item" + (match ? "" : " hide") + (isOOS(s) ? " is-oos" : "");
     el.innerHTML = `<div class="st-num">${s.id}</div>
-      <div><h3>${s.name}${s.src === "e" ? '<span class="tag">موقع تقديري</span>' : ""}</h3>
+      <div><h3>${s.name}${isOOS(s) ? '<span class="oos-tag">خارج الخدمة</span>' : ""}${s.src === "e" ? '<span class="tag">موقع تقديري</span>' : ""}</h3>
       <p>${s.area}</p>${mapLinkHtml(s)}</div>`;
     box.appendChild(el);
   });
@@ -821,11 +845,11 @@ function renderTrip(dist){
   $("tpFill").style.width = pct + "%";
   $("tpBus").style.right = (last === 0 ? 0 : k / last * 100) + "%";
   const here = dist !== null && dist <= ARRIVE_M;
-  $("tpPrev").textContent = k > 0 ? nameOf(p[k - 1]) : "— (بداية الرحلة)";
+  $("tpPrev").innerHTML = (k > 0 ? nameOf(p[k - 1]) : "— (بداية الرحلة)") + (k > 0 ? oosBadge(p[k - 1]) : "");
   $("tpCurLabel").textContent = trip.done ? "وصلت" : here ? "وصلت محطة" : trip.gotFix ? "أنا عند" : "أنا في (البداية)";
-  $("tpCur").textContent = nameOf(p[k]);
+  $("tpCur").innerHTML = nameOf(p[k]) + oosBadge(p[k]);
   $("tpNextLabel").textContent = k === last ? "الوصول" : "رايح على";
-  $("tpNext").textContent = k < last ? nameOf(p[k + 1]) : "انتهت الرحلة";
+  $("tpNext").innerHTML = (k < last ? nameOf(p[k + 1]) : "انتهت الرحلة") + (k < last ? oosBadge(p[k + 1]) : "");
   $("tpLeft").textContent = last - k;
   $("tpEta").textContent = etaFor(last - k);
   $("tpPct").textContent = pct + "٪";
@@ -909,6 +933,7 @@ function renderSheet(){
       if (s.id === toId) chips += '<span class="chip end">الوصول</span>';
     }
     if (s.src === "e") chips += '<span class="chip est">تقديري</span>';
+    if (isOOS(s)) chips += '<span class="chip oos">خارج الخدمة</span>';
     const row = document.createElement("div");
     row.className = "strow " + cls;
     row.id = "strow-" + s.id;
@@ -960,7 +985,7 @@ $("tpEnd").addEventListener("click", () => {
       var mins = etaFor(j - k);
       html += '<div class="ahead-row' + (j === last ? ' is-end' : '') + '">' +
         '<span class="ahead-num">' + st.id + '</span>' +
-        '<span class="ahead-name">' + st.name + (st.src === 'e' ? ' (تقديري)' : '') + '</span>' +
+        '<span class="ahead-name">' + st.name + (st.src === 'e' ? ' (تقديري)' : '') + (isOOS(st) ? ' <span class="oos-tag">خارج الخدمة</span>' : '') + '</span>' +
         '<span class="ahead-meta">' + mins + ' د · ' + distTxt(cum) + '</span></div>';
     }
     var rest = last - (k + n);
