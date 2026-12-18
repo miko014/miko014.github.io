@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0a4f5c" />
-<meta name="description" content="دليلك على الطريق الدائري — ٣٠ محطة، أقرب محطة ليك بالـGPS، وتتبع رحلتك محطة بمحطة." />
+<meta name="description" content="دليلك على الطريق الدائري — ٣٢ محطة، أقرب محطة ليك بالـGPS، وتتبع رحلتك محطة بمحطة." />
 <title>BRT مصر — دليلك على الطريق الدائري</title>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -404,6 +404,49 @@ body.trip-active{overflow:hidden}
 .station-card.is-oos{border-color:#f2c2bd}
 .station-card.is-oos .station-num{background:#fdeceb;color:#a11a12}
 .tp-sheet .chip.oos{background:#fdeceb;color:#a11a12;border:1px solid #f2c2bd}
+
+/* ===== v9: تفاصيل + أزرار + حركة ===== */
+.st-extra{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.ex{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor;line-height:1.7}
+.ex.entry{color:#0e7f8d;background:rgba(14,127,141,.09)}
+.ex.xfer{color:#b86e00;background:rgba(239,159,22,.12)}
+.st-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.act-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font:inherit;font-size:.78rem;font-weight:700;
+  padding:6px 12px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.act-btn:hover{box-shadow:0 6px 16px -8px currentColor;transform:translateY(-1px)}
+.act-btn:active{transform:scale(.95)}
+.hero-cta,.start-btn{position:relative;overflow:hidden;transition:transform .15s,box-shadow .25s;animation:ctaPulse 2.6s ease-in-out infinite}
+.hero-cta:active,.start-btn:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.4);opacity:0}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,159,22,.0)}50%{box-shadow:0 0 0 9px rgba(239,159,22,.18)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.station-card,.st-item,.about-card{animation:riseIn .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s,box-shadow .2s}
+.station-card:hover,.st-item:hover{transform:translateY(-2px)}
+@keyframes pinBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.map-link .ic{animation:pinBounce 1.8s ease-in-out infinite}
+@keyframes oosBlink{0%,100%{opacity:1}50%{opacity:.55}}
+.oos-badge,.oos-tag{animation:oosBlink 2.4s ease-in-out infinite}
+.road{position:relative;height:44px;margin:10px 0 4px;overflow:hidden;border-radius:14px;background:rgba(14,127,141,.10)}
+.road::before{content:"";position:absolute;left:0;right:0;top:30px;height:3px;background:repeating-linear-gradient(90deg,currentColor 0 14px,transparent 14px 28px);opacity:.35;animation:roadMove 1s linear infinite}
+.road .rbus{position:absolute;top:3px;width:56px;height:30px;animation:busDrive 7s linear infinite}
+@keyframes roadMove{to{background-position:-28px 0}}
+@keyframes busDrive{from{right:-70px}to{right:calc(100% + 14px)}}
+.road .rstop{position:absolute;top:34px;width:8px;height:8px;border-radius:50%;background:#ef9f16}
+@media(prefers-reduced-motion:reduce){.road .rbus,.road::before,.hero-cta,.start-btn,.station-card,.st-item,.about-card,.map-link .ic,.oos-badge,.oos-tag{animation:none!important}}
+.stations-grid>:nth-child(1),#stationsList>:nth-child(1){animation-delay:45ms}
+.stations-grid>:nth-child(2),#stationsList>:nth-child(2){animation-delay:90ms}
+.stations-grid>:nth-child(3),#stationsList>:nth-child(3){animation-delay:135ms}
+.stations-grid>:nth-child(4),#stationsList>:nth-child(4){animation-delay:180ms}
+.stations-grid>:nth-child(5),#stationsList>:nth-child(5){animation-delay:225ms}
+.stations-grid>:nth-child(6),#stationsList>:nth-child(6){animation-delay:270ms}
+.stations-grid>:nth-child(7),#stationsList>:nth-child(7){animation-delay:315ms}
+.stations-grid>:nth-child(8),#stationsList>:nth-child(8){animation-delay:360ms}
+.stations-grid>:nth-child(9),#stationsList>:nth-child(9){animation-delay:405ms}
+.stations-grid>:nth-child(10),#stationsList>:nth-child(10){animation-delay:450ms}
+.stations-grid>:nth-child(11),#stationsList>:nth-child(11){animation-delay:495ms}
+.stations-grid>:nth-child(12),#stationsList>:nth-child(12){animation-delay:540ms}
+.stations-grid>:nth-child(n+13),#stationsList>:nth-child(n+13){animation-delay:.55s}
 </style>
 </head>
 <body>
@@ -470,8 +513,9 @@ body.trip-active{overflow:hidden}
         <h1>اعرف رحلتك قبل <span>ما تتحرك</span>.</h1>
         <p>اختَر محطة البداية ومحطة النزول، وسيب علينا حساب عدد المحطات والأجرة التقريبية والوقت.</p>
         <button type="button" class="hero-cta" id="startTripBtn"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg> ابدأ رحلتك</button>
+        <div class="road" aria-hidden="true"><svg class="rbus" viewBox="0 0 56 30"><rect x="1" y="2" width="54" height="22" rx="7" fill="#0e7f8d"/><rect x="1" y="14" width="54" height="5" fill="#ef9f16"/><rect x="6" y="6" width="10" height="7" rx="2" fill="#d8eef0"/><rect x="19" y="6" width="10" height="7" rx="2" fill="#d8eef0"/><rect x="32" y="6" width="10" height="7" rx="2" fill="#d8eef0"/><rect x="45" y="6" width="7" height="7" rx="2" fill="#d8eef0"/><circle cx="14" cy="25" r="4" fill="#222"/><circle cx="42" cy="25" r="4" fill="#222"/></svg></div>
         <div class="stats">
-          <div class="stat"><strong>٣٠</strong><span>محطة على المسار</span></div>
+          <div class="stat"><strong>٣٢</strong><span>محطة على المسار</span></div>
           <div class="stat"><strong>٣ د</strong><span>متوسط بين المحطات</span></div>
           <div class="stat"><strong>GPS</strong><span>تتبع اختياري</span></div>
         </div>
@@ -567,7 +611,7 @@ body.trip-active{overflow:hidden}
   <!-- STATIONS -->
   <section id="view-stations" class="view">
     <h2 class="section-title">محطات BRT على الطريق الدائري</h2>
-    <p class="section-desc">٣٠ محطة مرتبة من الإسكندرية الزراعي حتى صن كابيتال — ابحث بالاسم أو الرقم</p>
+    <p class="section-desc">٣٢ محطة مرتبة من الإسكندرية الزراعي حتى المتحف المصري الكبير — ابحث بالاسم أو الرقم</p>
     <div class="search-box">
       <span class="icon"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
       <input type="search" id="stationSearch" placeholder="ابحث عن محطة..." autocomplete="off" />
@@ -598,8 +642,8 @@ body.trip-active{overflow:hidden}
       </div>
       <div class="about-card">
         <div class="icon"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></div>
-        <h3>٣٠ محطة</h3>
-        <p>من تقاطع الإسكندرية الزراعي شرقاً حتى مجمع صن كابيتال غرباً.</p>
+        <h3>٣٢ محطة</h3>
+        <p>من تقاطع الإسكندرية الزراعي شرقاً حتى المتحف المصري الكبير غرباً.</p>
       </div>
     </div>
 
@@ -616,7 +660,7 @@ body.trip-active{overflow:hidden}
         <tr><td>حتى ١٨ محطة</td><td>٢٠ جنيهاً</td></tr>
         <tr><td>حتى ٢٢ محطة</td><td>٢٥ جنيهاً</td></tr>
         <tr><td>حتى ٢٦ محطة</td><td>٣٠ جنيهاً</td></tr>
-        <tr><td>حتى ٣٠ محطة</td><td>٣٥ جنيهاً</td></tr>
+        <tr><td>حتى ٣٢ محطة</td><td>٣٥ جنيهاً</td></tr>
       </tbody>
     </table>
 
@@ -739,41 +783,70 @@ body.trip-active{overflow:hidden}
     // ===== Data =====
     let lastShare = null;
     const stations = [
-      { id: 1,  name: "الإسكندرية الزراعي", area: "تقاطع الدائري مع طريق الإسكندرية الزراعي", lat: 30.1491128, lon: 31.2290491, src: "g" },
-      { id: 2,  name: "العقيد أحمد عبد الرحيم", area: "الشرقاوية", lat: 30.1497387, lon: 31.2403214, src: "g" },
-      { id: 3,  name: "شبرا بنها", area: "طريق شبرا بنها الحر", lat: 30.1496744, lon: 31.2528329, src: "g" },
-      { id: 4,  name: "بهتيم", area: "غرب شبرا الخيمة", lat: 30.1561898, lon: 31.2786019, src: "g" },
-      { id: 5,  name: "مسطرد", area: "ترعة الإسماعيلية", lat: 30.1640382, lon: 31.3018885, src: "g" },
-      { id: 6,  name: "الخصوص", area: "الخصوص وتوابعها", lat: 30.163366, lon: 31.323687, src: "g" },
-      { id: 7,  name: "المرج", area: "المرج الجديدة", lat: 30.1634738, lon: 31.3415379, src: "g" },
-      { id: 8,  name: "محمد نجيب", area: "القلج", lat: 30.1656627, lon: 31.358471, src: "g" },
-      { id: 9,  name: "مؤسسة الزكاة", area: "مؤسسة الزكاة", lat: 30.165928, lon: 31.382698, src: "g" },
-      { id: 10, name: "عرابي", area: "الفريق إبراهيم عرابي", lat: 30.154447, lon: 31.3982084, src: "g" },
-      { id: 11, name: "السلام", area: "مدينة السلام", lat: 30.1549432, lon: 31.4092318, src: "g" },
-      { id: 12, name: "عدلي منصور", area: "محطة عدلي منصور — ربط LRT ومترو", lat: 30.1480949, lon: 31.42001, src: "g" },
-      { id: 13, name: "طريق السويس", area: "تقاطع طريق السويس", lat: 30.0796365, lon: 31.4354729, src: "g" },
-      { id: 14, name: "أكاديمية الشرطة", area: "أكاديمية الشرطة — مدينة نصر", lat: 30.055241, lon: 31.4120716, src: "g" },
-      { id: 15, name: "المشير طنطاوي", area: "محور المشير — ربط المونوريل", lat: 30.014777, lon: 31.400593, src: "o" },
-      { id: 16, name: "الجولف", area: "القاهرة الجديدة — شارع التسعين", lat: 30.0013529, lon: 31.3963173, src: "g" },
-      { id: 17, name: "طريق العين السخنة", area: "تقاطع العين السخنة", lat: 29.99169, lon: 31.36739, src: "e" },
-      { id: 18, name: "المعادي", area: "المعادي", lat: 29.9820178, lon: 31.3384607, src: "g" },
-      { id: 19, name: "زهراء المعادي", area: "زهراء المعادي", lat: 29.9843945, lon: 31.3215675, src: "g" },
-      { id: 20, name: "المقطم", area: "المقطم", lat: 29.9869678, lon: 31.308469, src: "g" },
-      { id: 21, name: "الأوتوستراد", area: "الأوتوستراد", lat: 29.9926588, lon: 31.2902779, src: "g" },
-      { id: 22, name: "الجزائر", area: "شارع الجزائر — دار السلام", lat: 29.9904373, lon: 31.2708034, src: "g" },
-      { id: 23, name: "الإمامين", area: "الإمامين — البساتين", lat: 29.99109, lon: 31.2612, src: "e" },
-      { id: 24, name: "الزهراء", area: "الزهراء — ربط مترو الخط ١", lat: 29.991746, lon: 31.251601, src: "g" },
-      { id: 25, name: "البحر الأعظم", area: "كورنيش النيل — المنيب", lat: 29.986636, lon: 31.214737, src: "g" },
-      { id: 26, name: "العمرانية", area: "العمرانية", lat: 29.9846199, lon: 31.2039339, src: "g" },
-      { id: 27, name: "الطالبية", area: "الطالبية", lat: 29.9868191, lon: 31.1887573, src: "g" },
-      { id: 28, name: "المريوطية", area: "محور المريوطية", lat: 29.95529, lon: 31.155044, src: "g" },
-      { id: 29, name: "المنصورية", area: "المنصورية", lat: 29.95118, lon: 31.12707, src: "e" },
-      { id: 30, name: "صن كابيتال", area: "مجمع النقل — تقاطع الفيوم", lat: 29.9470753, lon: 31.0990984, src: "g" }
+  { id: 1, name: "الإسكندرية الزراعي", area: "تقاطع الدائري مع طريق الإسكندرية الزراعي — شبرا الخيمة", lat: 30.1490625, lon: 31.2290625, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["مترو الخط ٢"], map: "https://maps.app.goo.gl/Ehr6nKVAsCD6ZMoC6" },
+  { id: 2, name: "العقيد أحمد عبد الرحيم", area: "الشرقاوية", lat: 30.1497387, lon: 31.2403214, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/gEsZjV5J55ojQRwK8" },
+  { id: 3, name: "شبرا بنها", area: "طريق شبرا بنها الحر", lat: 30.1495625, lon: 31.2531875, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/ah535ZCohYXH32Pq6" },
+  { id: 4, name: "بهتيم", area: "غرب شبرا الخيمة", lat: 30.1560625, lon: 31.2783125, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/gpPUXTrArK7yUaEi9" },
+  { id: 5, name: "مسطرد", area: "ترعة الإسماعيلية", lat: 30.1638125, lon: 31.3018125, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["مترو الخط ٦"], map: "https://maps.app.goo.gl/ZYHK8r26mvpPMrGb9" },
+  { id: 6, name: "الخصوص", area: "الخصوص وتوابعها", lat: 30.1633125, lon: 31.3234375, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/wpfAtG5i7SF7JL4Y8" },
+  { id: 7, name: "المرج", area: "المرج الجديدة", lat: 30.1631875, lon: 31.3425625, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["مترو الخط ١"], map: "https://maps.app.goo.gl/bAo9DyMQpMuy1vq46" },
+  { id: 8, name: "محمد نجيب", area: "القلج", lat: 30.1660625, lon: 31.3603125, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/W194d8hRe7H5ADEn7" },
+  { id: 9, name: "مؤسسة الزكاة", area: "مؤسسة الزكاة", lat: 30.1659375, lon: 31.3826875, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/yH3didGnHWuSatz46" },
+  { id: 10, name: "عرابي", area: "الفريق إبراهيم عرابي", lat: 30.154447, lon: 31.3982084, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/irYo8KKQZLCdbNrE8" },
+  { id: 11, name: "السلام", area: "مدينة السلام", lat: 30.1549375, lon: 31.4091875, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/ZLpcr3tB2iPpHnc59" },
+  { id: 12, name: "عدلي منصور", area: "محطة عدلي منصور — تبادلية متعددة", lat: 30.1498125, lon: 31.4291875, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["مترو الخط ٣", "قطار العاصمة", "سوبر جيت"], map: "https://maps.app.goo.gl/9mpoL5pocqNPDWR87" },
+  { id: 13, name: "طريق السويس", area: "تقاطع طريق السويس", lat: 30.0796365, lon: 31.4354729, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["سوبر جيت"], map: "https://maps.app.goo.gl/p5pP5TeHSz5hB5Zh9" },
+  { id: 14, name: "أكاديمية الشرطة", area: "أكاديمية الشرطة — مدينة نصر", lat: 30.055241, lon: 31.4120716, src: "g", entry: "الدخول بسلم مشاء", x: ["مترو الخط ٤"], map: "https://maps.app.goo.gl/FzcCWduB2zmvbK3D8" },
+  { id: 15, name: "المشير طنطاوي", area: "محور المشير — ربط المونوريل", lat: 30.0145297, lon: 31.400629, src: "g", entry: "الدخول بسلم مشاء", x: ["مونوريل شرق النيل"], map: "https://maps.app.goo.gl/9wbzAsEzqwYVRPmCA" },
+  { id: 16, name: "الجولف", area: "القاهرة الجديدة — شارع التسعين", lat: 30.0015625, lon: 31.3966875, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/ySosKbn1LQt7vCCH7" },
+  { id: 17, name: "طريق العين السخنة", area: "تقاطع العين السخنة", lat: 29.9785784, lon: 31.3587443, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/S58EDBtdtyXUzApp8" },
+  { id: 18, name: "المعادي", area: "المعادي", lat: 29.9820625, lon: 31.3385625, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/o8nUTU7riKjaudRA7" },
+  { id: 19, name: "زهراء المعادي", area: "زهراء المعادي", lat: 29.9843125, lon: 31.3219375, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/xDtzLrAqr8f3VwPn8" },
+  { id: 20, name: "المقطم", area: "المقطم", lat: 29.9866875, lon: 31.3094375, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/twENtSnXWBPVQ5LD6" },
+  { id: 21, name: "الأوتوستراد", area: "الأوتوستراد", lat: 29.9924555, lon: 31.2915301, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/2FScpn1ePkpqsVKy9" },
+  { id: 22, name: "الجزائر", area: "شارع الجزائر — دار السلام", lat: 29.9904375, lon: 31.2716875, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["مترو الخط ٦"], map: "https://maps.app.goo.gl/AFAUaCuLC1nMexu6A" },
+  { id: 23, name: "الإمامين", area: "الإمامين — البساتين", lat: 29.99176, lon: 31.2516058, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/w6WPNB3SPfJfgCNQ7" },
+  { id: 24, name: "الزهراء", area: "الزهراء — ربط مترو الخط ١", lat: 29.990834, lon: 31.231737, src: "g", entry: "مخرجين: نفق وسلم مشاء", x: ["مترو الخط ١"], map: "https://maps.app.goo.gl/EStNhD1ZCKdJz7X88" },
+  { id: 25, name: "البحر الأعظم", area: "كورنيش النيل — المنيب", lat: 29.986626, lon: 31.2144575, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: ["مترو الخط ٢"], map: "https://maps.app.goo.gl/sbir8TSayYJFSDYy7" },
+  { id: 26, name: "العمرانية", area: "العمرانية", lat: 29.9845625, lon: 31.2039375, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/J5wAkU4cseUgnY5s9" },
+  { id: 27, name: "الطالبية", area: "الطالبية", lat: 29.9874375, lon: 31.1906875, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/ecJBQC7CgaL1ov8S9" },
+  { id: 28, name: "المريوطية", area: "محور المريوطية", lat: 29.9755737, lon: 31.1734868, src: "g", entry: "الدخول بسلم مشاء", x: ["مترو الخط ٤"], map: "https://maps.app.goo.gl/pMNDzkdbkNTit5Re6" },
+  { id: 29, name: "المنصورية", area: "المنصورية", lat: 29.9550754, lon: 31.1544324, src: "g", entry: "محطة نفقية، الدخول بنفق مشاء", x: [], map: "https://maps.app.goo.gl/4kSZSu5HTVEZ8yfP8" },
+  { id: 30, name: "صن كابيتال", area: "صن كابيتال — تقاطع الفيوم", lat: 29.9481875, lon: 31.0995625, src: "g", entry: "الدخول بسلم مشاء", x: ["سوبر جيت"], map: "https://maps.app.goo.gl/3JK2kEYG1piV22fF8" },
+  { id: 31, name: "زويل", area: "مدخل حدائق أكتوبر", lat: 29.9563701, lon: 31.0773199, src: "g", entry: "الدخول بسلم مشاء", x: [], map: "https://maps.app.goo.gl/JxQZanYSDRFf6snw7" },
+  { id: 32, name: "المتحف المصري الكبير", area: "اسكندرية الصحراوي — الجيزة", lat: 29.9982983, lon: 31.1166836, src: "g", entry: "الدخول بسلم مشاء", x: ["مترو الخط ٤"], map: "https://maps.app.goo.gl/xRijcjUfdBrYV5eDA" }
     ];
 
     // محطات خارج الخدمة حاليًا (بوستر MEDC) — مطابقة بالاسم لقايمة التطبيق
-    const OOS_IDS = [19, 21, 29]; // زهراء المعادي، الأوتوستراد، المنصورية
+    const OOS_IDS = [19, 21, 29, 31, 32]; // زهراء المعادي، الأوتوستراد، المنصورية، زويل، المتحف المصري الكبير
     const isOOS = s => !!s && OOS_IDS.indexOf(s.id) !== -1;
+
+    const STN = stations;
+
+    // ===== v9: تفاصيل المحطات (مدخل + تبادليات) وأزرار الاتجاهات والمشاركة =====
+        function extrasHtml(s) {
+      const xs = (s.x || []).map(n => `<span class="ex xfer">تبادلية: ${n}</span>`).join("");
+      return `<div class="st-extra"><span class="ex entry">${s.entry || ""}</span>${xs}</div>`;
+    }
+    function actionsHtml(s) {
+      const dir = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+      return `<div class="st-actions"><a class="act-btn" target="_blank" rel="noopener" href="${dir}">اتجاهات</a><button type="button" class="act-btn" data-share="${s.id}">شارك المحطة</button></div>`;
+    }
+    document.addEventListener("click", ev => {
+      const b = ev.target.closest && ev.target.closest("[data-share]");
+      if (!b) return;
+      const s = STN.find(x => String(x.id) === b.dataset.share); if (!s) return;
+      const txt = `محطة ${s.name} BRT (محطة ${s.id} من ٣٢)\n${s.entry}${(s.x||[]).length ? "\nتبادلية: " + s.x.join("، ") : ""}\nاللوكيشن: ${s.map}`;
+      if (navigator.share) navigator.share({ title: "محطة " + s.name, text: txt }).catch(() => {});
+      else window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    });
+    document.addEventListener("pointerdown", ev => {
+      const t = ev.target.closest && ev.target.closest(".hero-cta,.start-btn,.act-btn");
+      if (!t) return;
+      const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height), sp = document.createElement("span");
+      sp.className = "rip"; sp.style.cssText = `width:${d}px;height:${d}px;left:${ev.clientX - r.left - d/2}px;top:${ev.clientY - r.top - d/2}px`;
+      t.appendChild(sp); setTimeout(() => sp.remove(), 650);
+    });
     const oosBadge = s => isOOS(s) ? '<span class="oos-badge">خارج الخدمة</span>' : '';
 
     // count = عدد المحطات بما فيها الركوب والنزول
@@ -786,7 +859,7 @@ body.trip-active{overflow:hidden}
       if (count <= 18) return 20;
       if (count <= 22) return 25;
       if (count <= 26) return 30;
-      return 35; // حتى 30 محطة
+      return 35; // حتى 32 محطة
     }
 
     // الوقت ≈ عدد الفواصل × متوسط ~2.75 دقيقة
@@ -973,7 +1046,7 @@ body.trip-active{overflow:hidden}
           <div class="station-info">
             <h3>${s.name}${oosBadge(s)}</h3>
             <p>${s.area}</p>
-            ${mapLink(s)}
+            ${extrasHtml(s)}${mapLink(s)}${actionsHtml(s)}
           </div>
         `;
         grid.appendChild(card);
@@ -994,7 +1067,7 @@ body.trip-active{overflow:hidden}
     function mapLink(s) {
       if (hasCoord(s)) {
         const est = s.src === "e";
-        return `<a class="map-link${est ? " weak" : ""}" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> ${est ? "موقع تقديري (ممكن يبعد كم)" : "افتح على الخريطة"}</a>`;
+        return `<a class="map-link${est ? " weak" : ""}" target="_blank" rel="noopener" href="${s.map || ("https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lon)}"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> ${est ? "موقع تقديري (ممكن يبعد كم)" : "افتح على الخريطة"}</a>`;
       }
       const q = encodeURIComponent("محطة الاتوبيس الترددي " + s.name);
       return `<a class="map-link weak" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> ابحث عنها في الخريطة (الموقع غير مؤكد)</a>`;
@@ -1263,6 +1336,7 @@ body.trip-active{overflow:hidden}
       if (i === last) chips += '<span class="chip end">الوصول</span>';
       if (st.src === 'e') chips += '<span class="chip est">تقديري</span>';
       if (isOOS(st)) chips += '<span class="chip oos">خارج الخدمة</span>';
+      (st.x || []).forEach(n => { chips += '<span class="chip">تبادلية: ' + n + '</span>'; });
       html += '<div class="tp-row ' + (i < k ? 'is-done' : i === k ? 'is-cur' : 'is-next') + '">' +
         '<span class="tp-row-num">' + st.id + '</span>' +
         '<span class="tp-row-name">' + st.name + chips + '</span></div>';
