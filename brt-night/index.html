@@ -379,6 +379,14 @@ footer a{font-weight:800}
 .ex.entry{color:#6fe9c0;background:rgba(61,220,151,.1)}.ex.xfer{color:#f8c33f;background:rgba(248,195,63,.12)}.act-btn{color:#d8ffef}
 
 
+
+/* theme switch */
+.theme-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;
+  min-height:46px;border-radius:14px;text-decoration:none;font-weight:800;font-size:.9rem;
+  color:var(--mint);background:rgba(61,220,151,.08);border:1.5px solid var(--mint-line)}
+.theme-link:active{transform:scale(.99)}
+.theme-link .ic{width:18px;height:18px;stroke-width:2}
+
 /* facebook banner */
 .fb-cta{display:flex;align-items:center;gap:11px;text-decoration:none;margin-bottom:13px;
   background:linear-gradient(135deg,rgba(61,220,151,.12),rgba(61,220,151,.03));
@@ -418,6 +426,7 @@ footer a{font-weight:800}
   <symbol id="b-list" viewBox="0 0 24 24"><path d="M11 4v16"/><circle cx="11" cy="7" r="2"/><circle cx="11" cy="12" r="2"/><circle cx="11" cy="17" r="2"/><path d="M15 7h5M15 12h5M15 17h5"/></symbol>
   <symbol id="b-tools" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.3M12 18.8v2.3M4.6 12H2.3M21.7 12h-2.3M6.4 6.4 4.8 4.8M19.2 19.2l-1.6-1.6M17.6 6.4l1.6-1.6M4.8 19.2l1.6-1.6"/></symbol>
   <symbol id="b-phone" viewBox="0 0 24 24"><rect x="6.8" y="2.6" width="10.4" height="18.8" rx="2.6"/><path d="M10.4 18.4h3.2"/></symbol>
+  <symbol id="b-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.7v2.2M12 19.1v2.2M4.7 12H2.5M21.5 12h-2.2M6.3 6.3 4.7 4.7M19.3 19.3l-1.6-1.6M17.7 6.3l1.6-1.6M4.7 19.3l1.6-1.6"/></symbol>
   <symbol id="b-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></symbol>
   <symbol id="b-download" viewBox="0 0 24 24"><path d="M12 3.8v10.6"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M5 19.6h14"/></symbol>
   <symbol id="b-external" viewBox="0 0 24 24"><path d="M8.5 5.5h10v10"/><path d="m18.5 5.5-9 9"/><path d="M6 10v8.5h8.5"/></symbol>
@@ -463,6 +472,10 @@ footer a{font-weight:800}
           <svg class="ic" aria-hidden="true"><use href="#b-bus"/></svg>
           ابدأ رحلتك
         </button>
+        <a class="theme-link" href="https://miko014.github.io/brt-day/">
+          <svg class="ic" aria-hidden="true"><use href="#b-sun"/></svg>
+          الوضع الصباحي
+        </a>
       </div>
 
       <div class="card apk-card" id="apkCard">
