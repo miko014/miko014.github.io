@@ -377,6 +377,31 @@ footer a{font-weight:800}
 .stations-grid>:nth-child(12),#stationsList>:nth-child(12){animation-delay:540ms}
 .stations-grid>:nth-child(n+13),#stationsList>:nth-child(n+13){animation-delay:.55s}
 .ex.entry{color:#6fe9c0;background:rgba(61,220,151,.1)}.ex.xfer{color:#f8c33f;background:rgba(248,195,63,.12)}.act-btn{color:#d8ffef}
+
+
+/* facebook banner */
+.fb-cta{display:flex;align-items:center;gap:11px;text-decoration:none;margin-bottom:13px;
+  background:linear-gradient(135deg,rgba(61,220,151,.12),rgba(61,220,151,.03));
+  border:1px solid var(--mint-line);border-radius:var(--r-lg);padding:13px;box-shadow:var(--shadow)}
+.fb-cta:active{transform:scale(.99)}
+.fb-cta .ic{width:40px;height:40px;flex:none;padding:9px;border-radius:13px;
+  background:rgba(61,220,151,.16);color:var(--mint);fill:currentColor;stroke:none}
+.fb-cta .tx{flex:1;min-width:0}
+.fb-cta .tx strong{display:block;font-size:.93rem;color:var(--ink)}
+.fb-cta .tx span{display:block;font-size:.76rem;color:var(--muted);line-height:1.55}
+.fb-cta .go{flex:none;font-weight:800;font-size:.84rem;color:#04231a;background:var(--mint);
+  padding:11px 15px;border-radius:999px}
+
+/* APK download card */
+.apk-card{border:1.5px solid var(--mint-line);background:linear-gradient(180deg,rgba(61,220,151,.11),rgba(61,220,151,.03))}
+.apk-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;
+  background:var(--mint);color:#04231a;font-weight:800;font-size:1.02rem;border-radius:15px;
+  text-decoration:none;padding:0 14px;transition:transform .12s}
+.apk-btn:active{transform:scale(.985)}
+.apk-btn .ic{width:21px;height:21px;stroke-width:2.2}
+.apk-meta{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;
+  color:var(--muted);font-size:.78rem;flex-wrap:wrap}
+.apk-meta i{width:5px;height:5px;border-radius:50%;background:var(--mint);display:inline-block;opacity:.7}
 </style>
 </head>
 <body>
@@ -393,6 +418,8 @@ footer a{font-weight:800}
   <symbol id="b-list" viewBox="0 0 24 24"><path d="M11 4v16"/><circle cx="11" cy="7" r="2"/><circle cx="11" cy="12" r="2"/><circle cx="11" cy="17" r="2"/><path d="M15 7h5M15 12h5M15 17h5"/></symbol>
   <symbol id="b-tools" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.3M12 18.8v2.3M4.6 12H2.3M21.7 12h-2.3M6.4 6.4 4.8 4.8M19.2 19.2l-1.6-1.6M17.6 6.4l1.6-1.6M4.8 19.2l1.6-1.6"/></symbol>
   <symbol id="b-phone" viewBox="0 0 24 24"><rect x="6.8" y="2.6" width="10.4" height="18.8" rx="2.6"/><path d="M10.4 18.4h3.2"/></symbol>
+  <symbol id="b-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></symbol>
+  <symbol id="b-download" viewBox="0 0 24 24"><path d="M12 3.8v10.6"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M5 19.6h14"/></symbol>
   <symbol id="b-external" viewBox="0 0 24 24"><path d="M8.5 5.5h10v10"/><path d="m18.5 5.5-9 9"/><path d="M6 10v8.5h8.5"/></symbol>
 </svg>
 
@@ -438,6 +465,17 @@ footer a{font-weight:800}
         </button>
       </div>
 
+      <div class="card apk-card" id="apkCard">
+        <h2><svg class="ic" aria-hidden="true"><use href="#b-download"/></svg> التطبيق على الأندرويد</h2>
+        <p class="hint">نزّل نسخة الأندرويد (APK) للنسخة الليلية. التطبيق بيفتح نفس الصفحة دي، وأي تحديث بينزل لوحده.</p>
+        <a class="apk-btn" href="brt-night.apk" download="brt-night.apk">
+          <svg class="ic" aria-hidden="true"><use href="#b-download"/></svg>
+          تحميل APK — النسخة الليلية
+        </a>
+        <div class="apk-meta"><span>أندرويد ٧ وأحدث</span><i></i><span>مفيش حساب ولا تسجيل</span><i></i><span>مجاني</span></div>
+        <p class="note-sm">لو ظهر تحذير «التثبيت من مصدر غير معروف»، اختار «السماح» وكمّل.</p>
+      </div>
+
       <div class="card setup" id="tripSetup">
         <h2><svg class="ic" aria-hidden="true"><use href="#b-route"/></svg> إعداد الرحلة</h2>
         <p class="hint">البداية تلقائي من أقرب محطة ليك بالـGPS، أو اختارها بنفسك.</p>
@@ -466,14 +504,14 @@ footer a{font-weight:800}
         <p class="note-sm" id="coordNote"></p>
       </div>
 
-      <div class="donate-cta">
-        <svg class="ic" aria-hidden="true"><use href="#b-heart-solid"/></svg>
+      <a class="fb-cta" href="https://www.facebook.com/meido0/" target="_blank" rel="noopener noreferrer">
+        <svg class="ic" aria-hidden="true"><use href="#b-facebook"/></svg>
         <div class="tx">
-          <strong>دعم مصمم الموقع</strong>
-          <span>لو التطبيق ساعدك، ساعده بدعم بسيط عبر انستا باي</span>
+          <strong>تابعني على فيسبوك</strong>
+          <span>أخبار التطبيق وتحديثاته، ومعلومات عن الطريق الدائري</span>
         </div>
-        <button type="button" id="donateCtaBtn">ادعم الآن</button>
-      </div>
+        <span class="go">الصفحة</span>
+      </a>
     </section>
 
     <!-- ===== STATIONS ===== -->
@@ -765,7 +803,6 @@ function showView(name){
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
-$("donateCtaBtn").addEventListener("click", () => showView("donate"));
 
 /* ================= قائمة المحطات ================= */
 function renderStations(filter){
