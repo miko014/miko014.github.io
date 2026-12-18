@@ -447,10 +447,41 @@ body.trip-active{overflow:hidden}
 .stations-grid>:nth-child(11),#stationsList>:nth-child(11){animation-delay:495ms}
 .stations-grid>:nth-child(12),#stationsList>:nth-child(12){animation-delay:540ms}
 .stations-grid>:nth-child(n+13),#stationsList>:nth-child(n+13){animation-delay:.55s}
+
+
+/* facebook banner */
+.fb-cta{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:14px;
+  background:var(--card);border:1px solid var(--brand-soft);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow)}
+.fb-cta:active{transform:scale(.99)}
+.fb-cta-icon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand)}
+.fb-cta-icon .ic{width:24px;height:24px;fill:currentColor;stroke:none}
+.fb-cta-text{flex:1;min-width:0}
+.fb-cta-text strong{display:block;font-size:.95rem;color:var(--brand-ink)}
+.fb-cta-text span{display:block;font-size:.76rem;color:var(--muted);line-height:1.5}
+.fb-cta-btn{flex:none;font-weight:800;font-size:.85rem;color:#fff;background:var(--brand);
+  padding:11px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+
+/* APK download card */
+.apk-card{background:var(--card);border:1.5px solid var(--brand-soft);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);padding:16px;margin-bottom:13px}
+.apk-card h2{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 4px}
+.apk-card p{margin:0 0 11px;color:var(--muted);font-size:.85rem;line-height:1.7}
+.apk-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;
+  background:var(--brand);color:#fff;font-weight:800;font-size:1rem;border-radius:14px;
+  text-decoration:none;padding:0 14px;transition:transform .12s}
+.apk-btn:active{transform:scale(.985)}
+.apk-btn .ic{width:21px;height:21px;stroke-width:2.2}
+.apk-meta{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;
+  color:var(--muted);font-size:.78rem;flex-wrap:wrap}
+.apk-meta i{width:5px;height:5px;border-radius:50%;background:var(--brand-2);display:inline-block;opacity:.7}
+.apk-note{margin:8px 0 0;color:var(--muted);font-size:.76rem;line-height:1.7}
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.8v10.6"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M5 19.6h14"/></symbol>
   <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.2" width="16" height="13" rx="3.2" fill="currentColor" opacity=".18" stroke="none"/><rect x="4" y="3.2" width="16" height="13" rx="3.2"/><path d="M4 9.6h16"/><path d="M8.6 3.2v6.4M15.4 3.2v6.4"/><circle cx="7.6" cy="18.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="16.4" cy="18.8" r="1.7" fill="currentColor" stroke="none"/><path d="M7 13.4h.01M17 13.4h.01"/></symbol>
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.4 5H14a3.6 3.6 0 0 1 0 7.2h-4a3.6 3.6 0 0 0 0 7.2h5.6" stroke-dasharray="3 2.6"/></symbol>
   <symbol id="i-stations" viewBox="0 0 24 24"><path d="M11 3.5v17"/><circle cx="11" cy="6.5" r="2"/><circle cx="11" cy="12" r="2"/><circle cx="11" cy="17.5" r="2"/><path d="M15 6.5h5M15 12h5M15 17.5h5"/></symbol>
@@ -505,6 +536,17 @@ body.trip-active{overflow:hidden}
         <b>المواعيد حاليًا مؤقتة: من ٦ ص حتى ١٠ م</b>
         <span>لحين استكمال المحطات الباقية. خارج الخدمة حاليًا: زهراء المعادي، الأوتوستراد، المنصورية، زويل، المتحف المصري الكبير.</span>
       </div>
+    </div>
+
+    <div class="apk-card" id="apkCard">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> التطبيق على الأندرويد</h2>
+      <p>نزّل نسخة الأندرويد (APK) — بتفتح نفس الصفحة دي، وأي تحديث بينزل لوحده.</p>
+      <a class="apk-btn" href="brt-day.apk" download="brt-day.apk">
+        <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+        تحميل APK — النسخة النهارية
+      </a>
+      <div class="apk-meta"><span>أندرويد ٧ وأحدث</span><i></i><span>مفيش حساب ولا تسجيل</span><i></i><span>مجاني</span></div>
+      <p class="apk-note">لو ظهر تحذير «التثبيت من مصدر غير معروف»، اختار «السماح» وكمّل.</p>
     </div>
 
     <div class="hero">
@@ -563,14 +605,14 @@ body.trip-active{overflow:hidden}
       <div class="tool-row"><button type="button" class="tbtn" id="tsGo">يلا نبدأ</button><button type="button" class="tbtn alt" id="tsCancel">إلغاء</button></div>
     </div>
 
-    <div class="donate-cta">
-      <div class="donate-cta-icon"><svg class="ic" aria-hidden="true"><use href="#i-heart-solid"/></svg></div>
-      <div class="donate-cta-text">
-        <strong>دعم مصمم الموقع</strong>
-        <span>لو التطبيق ساعدك، ساعده بدعم بسيط عبر انستا باي</span>
+    <a class="fb-cta" href="https://www.facebook.com/meido0/" target="_blank" rel="noopener noreferrer">
+      <span class="fb-cta-icon"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></span>
+      <div class="fb-cta-text">
+        <strong>تابعني على فيسبوك</strong>
+        <span>أخبار التطبيق وتحديثاته، ومعلومات عن الطريق الدائري</span>
       </div>
-      <button type="button" class="donate-cta-btn" onclick="showView('donate')">ادعم الآن</button>
-    </div>
+      <span class="fb-cta-btn">الصفحة</span>
+    </a>
 
     <div class="card" id="gpsCard">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> أقرب محطة ليا / تتبع الرحلة</h2>
