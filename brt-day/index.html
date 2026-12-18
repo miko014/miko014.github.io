@@ -449,6 +449,14 @@ body.trip-active{overflow:hidden}
 .stations-grid>:nth-child(n+13),#stationsList>:nth-child(n+13){animation-delay:.55s}
 
 
+
+/* theme switch */
+.theme-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;
+  min-height:46px;border-radius:14px;text-decoration:none;font-weight:800;font-size:.9rem;
+  color:var(--brand);background:var(--brand-soft);border:1.5px solid #cfe6e9}
+.theme-link:active{transform:scale(.99)}
+.theme-link .ic{width:18px;height:18px}
+
 /* facebook banner */
 .fb-cta{display:flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:14px;
   background:var(--card);border:1px solid var(--brand-soft);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow)}
@@ -480,6 +488,7 @@ body.trip-active{overflow:hidden}
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.8 8.8 0 1 0 11 11Z"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.8v10.6"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M5 19.6h14"/></symbol>
   <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.2" width="16" height="13" rx="3.2" fill="currentColor" opacity=".18" stroke="none"/><rect x="4" y="3.2" width="16" height="13" rx="3.2"/><path d="M4 9.6h16"/><path d="M8.6 3.2v6.4M15.4 3.2v6.4"/><circle cx="7.6" cy="18.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="16.4" cy="18.8" r="1.7" fill="currentColor" stroke="none"/><path d="M7 13.4h.01M17 13.4h.01"/></symbol>
@@ -555,6 +564,7 @@ body.trip-active{overflow:hidden}
         <h1>اعرف رحلتك قبل <span>ما تتحرك</span>.</h1>
         <p>اختَر محطة البداية ومحطة النزول، وسيب علينا حساب عدد المحطات والأجرة التقريبية والوقت.</p>
         <button type="button" class="hero-cta" id="startTripBtn"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg> ابدأ رحلتك</button>
+        <a class="theme-link" href="https://miko014.github.io/brt-night/"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> الوضع الليلي</a>
         <div class="road" aria-hidden="true"><svg class="rbus" viewBox="0 0 56 30"><rect x="1" y="2" width="54" height="22" rx="7" fill="#0e7f8d"/><rect x="1" y="14" width="54" height="5" fill="#ef9f16"/><rect x="6" y="6" width="10" height="7" rx="2" fill="#d8eef0"/><rect x="19" y="6" width="10" height="7" rx="2" fill="#d8eef0"/><rect x="32" y="6" width="10" height="7" rx="2" fill="#d8eef0"/><rect x="45" y="6" width="7" height="7" rx="2" fill="#d8eef0"/><circle cx="14" cy="25" r="4" fill="#222"/><circle cx="42" cy="25" r="4" fill="#222"/></svg></div>
         <div class="stats">
           <div class="stat"><strong>٣٢</strong><span>محطة على المسار</span></div>
