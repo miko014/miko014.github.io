@@ -480,19 +480,6 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
   color:var(--accent-ink);font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
 .hero-alt:active{transform:scale(.99)}
 .hero-alt .ic{width:18px;height:18px;stroke-width:2}
-.fare-card{background:var(--card);border:1.5px solid var(--mint-line);border-radius:var(--r-lg);
-  box-shadow:var(--shadow);padding:18px 16px;margin-bottom:13px}
-.fare-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed var(--line-2)}
-.fare-top .lbl{font-size:.78rem;font-weight:800;color:var(--muted)}
-.fare-price{font-size:2.05rem;font-weight:800;line-height:1.1;color:var(--mint)}
-.fare-price small{font-size:.85rem;font-weight:800;color:var(--muted);margin-inline-start:4px}
-.fare-route{font-size:.95rem;font-weight:800;line-height:1.6;margin-bottom:10px}
-.fare-route span{color:var(--mint)}
-.fare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.fare-cell{background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:var(--r-md);padding:9px 10px;text-align:center}
-.fare-cell small{display:block;font-size:.66rem;font-weight:800;color:var(--muted);margin-bottom:2px}
-.fare-cell b{font-size:1.02rem;font-weight:800;color:var(--strong-ink)}
 .fare-line{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.65;
   color:var(--ink-2);padding:6px 0;border-top:1px solid var(--line)}
 .fare-line:first-of-type{border-top:0}
@@ -501,7 +488,52 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
 .fare-oos{background:var(--danger-soft);border:1px solid var(--danger-line);border-radius:var(--r-md);
   padding:9px 11px;font-size:.82rem;font-weight:700;color:var(--danger);line-height:1.7;margin-top:10px}
 .fare-oos.ok{background:var(--mint-soft);border-color:var(--mint-line);color:var(--accent-ink)}
-.fare-note{font-size:.74rem;color:var(--muted);line-height:1.7;margin-top:10px}
+
+/* ticket result */
+.ticket{position:relative;background:var(--card);border:1.5px solid var(--mint-line);border-radius:18px;
+  box-shadow:var(--shadow);padding:14px 16px 16px;margin-bottom:13px;overflow:hidden;
+  animation:ticketIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ticketIn{from{opacity:0;transform:translateY(20px) rotate(-1.8deg) scale(.975)}to{opacity:1;transform:none}}
+.ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.ticket-brand{display:flex;align-items:center;gap:8px}
+.ticket-logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,var(--amber),#e0a01a);color:var(--amber-ink)}
+.ticket-logo .ic{width:19px;height:19px;stroke-width:1.9}
+.ticket-brand b{display:block;font-size:.95rem;font-weight:800;line-height:1.25}
+.ticket-brand small{display:block;font-size:.66rem;color:var(--muted);font-weight:700;line-height:1.3}
+.ticket-serial{flex:none;text-align:center;font-size:.55rem;font-weight:800;color:var(--muted);
+  border:1px dashed var(--line-2);border-radius:9px;padding:3px 8px;line-height:1.35}
+.ticket-serial b{display:block;font-size:.78rem;color:var(--ink);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ticket-price{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 2px;
+  position:relative;z-index:1}
+.ticket-price .num{font-size:3rem;font-weight:800;line-height:1;color:var(--mint);
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ticket-price small{font-size:.95rem;font-weight:800;color:var(--muted)}
+.ticket-sub{text-align:center;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:10px;position:relative;z-index:1}
+.ticket-sub b{color:var(--ink);font-weight:800}
+.ticket-route{text-align:center;font-size:.96rem;font-weight:800;line-height:1.6;position:relative;z-index:1}
+.ticket-route b{color:var(--mint)}
+.ticket-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:9px;position:relative;z-index:1}
+.ticket-meta span{font-size:.66rem;font-weight:800;color:var(--accent-ink);background:var(--mint-soft);
+  border:1px solid var(--mint-line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ticket-stamp{position:absolute;top:66px;inset-inline-start:12px;width:74px;height:74px;border-radius:50%;
+  border:2.5px double var(--amber);color:var(--amber);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;text-align:center;font-size:.5rem;font-weight:800;
+  line-height:1.25;transform:rotate(-13deg);opacity:.4;pointer-events:none;z-index:0;
+  animation:stampIn .5s cubic-bezier(.2,.8,.2,1) .3s both}
+.ticket-stamp b{font-size:.58rem;font-weight:800}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-13deg) scale(1.8)}
+  60%{opacity:.5;transform:rotate(-13deg) scale(.93)}100%{opacity:.4;transform:rotate(-13deg) scale(1)}}
+.ticket-cut{position:relative;margin:14px -16px 12px;border-top:2px dashed var(--line-2);height:0}
+.ticket-cut i{position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;
+  background:var(--bg-body);display:block}
+.ticket-cut .cut-l{inset-inline-start:-12px}
+.ticket-cut .cut-r{inset-inline-end:-12px}
+.ticket-body{position:relative;z-index:1}
+.ticket-note{font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:10px}
+@media(prefers-reduced-motion:reduce){
+  .ticket,.ticket-stamp{animation:none!important}
+}
 
 /* facebook banner */
 .fb-cta{display:flex;align-items:center;gap:11px;text-decoration:none;margin-bottom:13px;
@@ -1064,34 +1096,59 @@ $("stationSearch").addEventListener("input", e => renderStations(e.target.value)
       ? `<div class="fare-oos">⚠️ على الطريق ${oos.length} محطة خارج الخدمة: ${oos.map(s => s.name).join("، ")} — التذكرة لسه محسوبة على عدد المحطات، بس نزّل قبلها أو بعدها.</div>`
       : `<div class="fare-oos ok">✓ مفيش محطات خارج الخدمة على الطريق ده.</div>`;
 
+    const serial = ((a * 137 + b * 89) % 9000) + 1000;
+    const serialTxt = String(serial);
+
     box.innerHTML = `
-      <div class="fare-card">
-        <div class="fare-top">
-          <div>
-            <div class="lbl">سعر التذكرة</div>
-            <div class="fare-price">${price}<small>جنيه</small></div>
+      <div class="ticket">
+        <div class="ticket-head">
+          <div class="ticket-brand">
+            <span class="ticket-logo"><svg class="ic" aria-hidden="true"><use href="#b-bus"/></svg></span>
+            <div><b>BRT مصر</b><small>تذكرة رحلة</small></div>
           </div>
-          <div style="text-align:left">
-            <div class="lbl">الزمن المتوقع</div>
-            <div class="fare-price">${mins}<small>دقيقة</small></div>
-          </div>
+          <div class="ticket-serial">رقم<b>${serialTxt}</b></div>
         </div>
-        <div class="fare-route">من <span>${from.name}</span> إلى <span>${to.name}</span></div>
-        <div class="fare-grid">
-          <div class="fare-cell"><small>عدد المحطات</small><b>${stations}</b></div>
-          <div class="fare-cell"><small>مسافة المسار (تقريبي)</small><b>${distTxt(dist)}</b></div>
+
+        <div class="ticket-price"><span class="num" id="farePriceNum">0</span><small>جنيه</small></div>
+        <div class="ticket-sub">الزمن المتوقع <b>${mins}</b> دقيقة · <b>${stations}</b> محطة</div>
+
+        <div class="ticket-route">من <b>${from.name}</b> إلى <b>${to.name}</b></div>
+        <div class="ticket-meta">
+          <span>${dirTxt}</span>
+          <span>${distTxt(dist)} على المسار</span>
         </div>
-        <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-route"/></svg><div><b>اتجاه الرحلة:</b> ${dirTxt}</div></div>
-        <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-pin"/></svg><div><b>محطة القيام:</b> ${from.area} — ${from.entry || ""}${from.src === "e" ? " (موقع تقديري)" : ""}</div></div>
-        <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-list"/></svg><div><b>محطة النزول:</b> ${to.area}${to.src === "e" ? " (موقع تقديري)" : ""}</div></div>
-        ${xfers.length ? `<div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-tools"/></svg><div><b>تبادليات:</b> ${xfers.join(" · ")}</div></div>` : ""}
-        ${oosHtml}
-        <p class="fare-note">الحساب: ${stations} محطة → شريحة ${price} جنيه، و${stations - 1} فاصل × ٢.٧٥ دقيقة ≈ ${mins} دقيقة. التعريفة شرائح ثابتة بالعدد مش بالمسافة، والزمن تقريبي وممكن يتأثر بالزحمة.</p>
-        <button type="button" class="btn btn-go" id="fareStartBtn" style="margin-top:12px">
-          <svg class="ic" aria-hidden="true"><use href="#b-bus"/></svg>
-          ابدأ الرحلة بالخط ده
-        </button>
+
+        <div class="ticket-stamp" aria-hidden="true"><b>BRT مصر</b><span>تذكرة توضيحية</span></div>
+
+        <div class="ticket-cut" aria-hidden="true"><i class="cut-l"></i><i class="cut-r"></i></div>
+
+        <div class="ticket-body">
+          <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-pin"/></svg><div><b>محطة القيام:</b> ${from.area} — ${from.entry || ""}${from.src === "e" ? " (موقع تقديري)" : ""}</div></div>
+          <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-list"/></svg><div><b>محطة النزول:</b> ${to.area}${to.src === "e" ? " (موقع تقديري)" : ""}</div></div>
+          ${xfers.length ? `<div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-tools"/></svg><div><b>تبادليات:</b> ${xfers.join(" · ")}</div></div>` : ""}
+          ${oosHtml}
+          <p class="ticket-note">الحساب: ${stations} محطة → شريحة ${price} جنيه، و${stations - 1} فاصل × ٢.٧٥ دقيقة ≈ ${mins} دقيقة. التعريفة شرائح ثابتة بالعدد مش بالمسافة، والزمن تقريبي وممكن يتأثر بالزحمة.<br>
+          التذكرة دي شكل توضيحي داخل التطبيق لحساب السعر — مش تذكرة رسمية ولا صادرة من أي جهة.</p>
+          <button type="button" class="btn btn-go" id="fareStartBtn" style="margin-top:12px">
+            <svg class="ic" aria-hidden="true"><use href="#b-bus"/></svg>
+            ابدأ الرحلة بالخط ده
+          </button>
+        </div>
       </div>`;
+
+    const numEl = $("farePriceNum");
+    if (numEl) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        numEl.textContent = price;
+      } else {
+        const t0 = performance.now();
+        (function step(t){
+          const k = Math.min(1, (t - t0) / 420);
+          numEl.textContent = Math.round(price * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+    }
 
     const btn = $("fareStartBtn");
     if (btn) btn.addEventListener("click", () => beginTrip(a, b));
