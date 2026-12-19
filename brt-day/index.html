@@ -203,6 +203,8 @@ main{max-width:1080px;margin:0 auto;padding:16px 14px calc(92px + env(safe-area-
 .extra-row .tbtn{width:100%}
 
 /* ===== stations ===== */
+.fare-oos{background:#fdecea;border:1px solid #f3c3bd;color:#b3261e;border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700;line-height:1.7;margin-top:10px}
+.fare-oos.ok{background:var(--ok-soft);border-color:#b9e6d1;color:#0b5f42}
 .section-title{font-size:1.24rem;font-weight:800;margin:6px 2px 2px}
 .section-desc{color:var(--muted);font-size:.86rem;margin:0 2px 12px}
 .search-box{position:relative;margin-bottom:12px}
@@ -490,7 +492,8 @@ body.trip-active{overflow:hidden}
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.8 8.8 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8.4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a1.9 1.9 0 0 0 0 3.8v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a1.9 1.9 0 0 0 0-3.8v-2Z"/><path d="M9.7 6.6v10.8" stroke-dasharray="2 2.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.8A8.7 8.7 0 0 1 9.2 3.8a8.8 8.8 0 1 0 11 11Z"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.8v10.6"/><path d="m7.4 10 4.6 4.6L16.6 10"/><path d="M5 19.6h14"/></symbol>
   <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3.2" width="16" height="13" rx="3.2" fill="currentColor" opacity=".18" stroke="none"/><rect x="4" y="3.2" width="16" height="13" rx="3.2"/><path d="M4 9.6h16"/><path d="M8.6 3.2v6.4M15.4 3.2v6.4"/><circle cx="7.6" cy="18.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="16.4" cy="18.8" r="1.7" fill="currentColor" stroke="none"/><path d="M7 13.4h.01M17 13.4h.01"/></symbol>
@@ -534,6 +537,7 @@ body.trip-active{overflow:hidden}
   <button type="button" class="nav-btn active" data-view="home"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg><span>تخطيط رحلتك</span></button>
   <button type="button" class="nav-btn" data-view="stations"><svg class="ic" aria-hidden="true"><use href="#i-stations"/></svg><span>المحطات</span></button>
   <button type="button" class="nav-btn" data-view="about"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>عن المسار</span></button>
+  <button type="button" class="nav-btn" data-view="fare"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><span>التذكرة</span></button>
   <button type="button" class="nav-btn donate-nav" data-view="donate"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>ادعم</span></button>
 </nav>
 
@@ -544,7 +548,7 @@ body.trip-active{overflow:hidden}
     <div class="hours-strip" role="note">
       <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
       <div>
-        <b>المواعيد حاليًا مؤقتة: من ٥ ص حتى ١١ م</b>
+        <b>المواعيد حاليًا مؤقتة: من ٦ ص حتى ١٠ م</b>
         <span>لحين استكمال المحطات الباقية. خارج الخدمة حاليًا: زهراء المعادي، الأوتوستراد، المنصورية، زويل، المتحف المصري الكبير.</span>
       </div>
     </div>
@@ -671,6 +675,36 @@ body.trip-active{overflow:hidden}
       <input type="search" id="stationSearch" placeholder="ابحث عن محطة..." autocomplete="off" />
     </div>
     <div class="stations-grid" id="stationsGrid"></div>
+  </section>
+
+  <!-- FARE -->
+  <section id="view-fare" class="view">
+    <h2 class="section-title">استعلام عن سعر التذكرة</h2>
+    <p class="section-desc">اختار محطة القيام ومحطة النزول، ويطلعلك سعر التذكرة والزمن المتوقع وعدد المحطات — بنفس حساب «ابدأ رحلتك».</p>
+
+    <div class="card">
+      <div class="planner-row">
+        <div class="field"><label for="fareFrom">محطة القيام</label><select id="fareFrom"></select></div>
+        <button type="button" class="swap-btn" id="fareSwap" title="عكس الاتجاه" aria-label="عكس الاتجاه"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
+        <div class="field"><label for="fareTo">محطة النزول</label><select id="fareTo"></select></div>
+      </div>
+      <button type="button" class="calc-btn" id="fareCalc">احسب التذكرة</button>
+      <div class="gps-msg" id="fareMsg" role="alert"></div>
+
+      <div class="result" id="fareResult">
+        <div class="result-header">
+          <div class="result-chip fare"><div class="value" id="farePrice">—</div><div class="label">جنيه — سعر التذكرة</div></div>
+          <div class="result-chip"><div class="value" id="fareTime">—</div><div class="label">دقيقة تقريباً</div></div>
+          <div class="result-chip"><div class="value" id="fareStops">—</div><div class="label">محطة (ركوب + نزول)</div></div>
+          <div class="result-chip dist-chip"><div class="value" id="fareDist">—</div><div class="label">كم — مسافة المسار (تقريبي)</div></div>
+        </div>
+        <div class="direction-note" id="fareDir"></div>
+        <div id="fareOos"></div>
+        <p class="small-note" id="fareNote" style="margin-top:10px"></p>
+      </div>
+
+      <p class="small-note" style="margin-top:10px">التعريفة شرائح ثابتة حسب عدد المحطات اللي بتقطعها (شامل محطة الركوب ومحطة النزول) — نفس جدول «شرائح أسعار التذاكر» في تبويب المحطات، مش محسوبة بالمسافة.</p>
+    </div>
   </section>
 
   <!-- ABOUT -->
@@ -1408,15 +1442,72 @@ body.trip-active{overflow:hidden}
 })();
 
 </script>
-<!-- عدّاد زيارات مجهول الهوية — GoatCounter (بدون كوكيز) -->
-<script data-goatcounter="https://brtmasr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a.apk-btn') : null;
-    if (!a || !window.goatcounter || !window.goatcounter.count) return;
-    window.goatcounter.count({ path: 'apk-download-brt-day', title: 'APK download (brt-day)', event: true });
-  }, true);
+  var $ = function (id) { return document.getElementById(id); };
+  var fFrom = $("fareFrom"), fTo = $("fareTo"), msg = $("fareMsg"), res = $("fareResult");
+  var opts = stations.map(function (s) { return '<option value="' + s.id + '">' + s.id + '. ' + s.name + '</option>'; }).join("");
+  fFrom.innerHTML = '<option value="">اختار محطة القيام</option>' + opts;
+  fTo.innerHTML = '<option value="">اختار محطة النزول</option>' + opts;
+
+  function havM(lat1, lon1, lat2, lon2) {
+    var R = 6371000, rad = function (d) { return d * Math.PI / 180; };
+    var dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+
+  function save() {
+    try { localStorage.setItem("brt_fare", JSON.stringify({ f: fFrom.value, t: fTo.value })); } catch (e) {}
+  }
+
+  function render() {
+    var a = parseInt(fFrom.value, 10), b = parseInt(fTo.value, 10);
+    msg.textContent = "";
+    if (!a || !b) { res.classList.remove("show"); msg.textContent = "اختار محطة القيام ومحطة النزول الأول."; return; }
+    if (a === b) { res.classList.remove("show"); msg.textContent = "محطة القيام ومحطة النزول لازم يكونوا مختلفين."; return; }
+
+    var stops = Math.abs(b - a) + 1;            // نفس حساب الصفحة: شامل الركوب والنزول
+    var fare = calcFare(stops);                  // نفس شرائح التعريفة
+    var time = calcTime(stops);                  // نفس حساب الزمن
+    var from = stations[a - 1], to = stations[b - 1];
+
+    var path = [];
+    if (a < b) { for (var i = a; i <= b; i++) path.push(stations[i - 1]); }
+    else { for (var j = a; j >= b; j--) path.push(stations[j - 1]); }
+    var oos = path.filter(isOOS);
+
+    // مسافة تقريبية على المسار: مجموع المسافات المستقيمة بين كل محطتين متتاليتين
+    var dist = 0, ok = true;
+    for (var k = 1; k < path.length; k++) {
+      if (!path[k - 1].lat || !path[k].lat) { ok = false; break; }
+      dist += havM(path[k - 1].lat, path[k - 1].lon, path[k].lat, path[k].lon);
+    }
+    if (!ok) dist = null;
+
+    $("farePrice").textContent = fare;
+    $("fareTime").textContent = time;
+    $("fareStops").textContent = stops;
+    $("fareDist").textContent = dist === null ? "—" : (dist / 1000).toFixed(1);
+    $("fareDir").innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg> الاتجاه: من ' + from.name + ' ← نحو ' + to.name + (a < b ? " (تصاعدي)" : " (تنازلي)");
+    $("fareOos").innerHTML = oos.length
+      ? '<div class="fare-oos">على الطريق ' + oos.length + ' محطة خارج الخدمة: ' + oos.map(function (s) { return s.name; }).join("، ") + ' — التذكرة محسوبة على عدد المحطات زي ما هي.</div>'
+      : '<div class="fare-oos ok">مفيش محطات خارج الخدمة على الطريق ده.</div>';
+    $("fareNote").textContent = "الحساب: " + stops + " محطة → شريحة " + fare + " جنيه، و" + (stops - 1) + " فاصل × ٢.٧٥ دقيقة ≈ " + time + " دقيقة. الزمن تقريبي وممكن يتأثر بالزحمة.";
+
+    res.classList.add("show");
+  }
+
+  $("fareCalc").addEventListener("click", function () { save(); render(); });
+  $("fareSwap").addEventListener("click", function () {
+    var a = fFrom.value, b = fTo.value;
+    if (!a || !b) { msg.textContent = "اختار المحطتين الأول عشان تعكس الاتجاه."; return; }
+    fFrom.value = b; fTo.value = a; save(); render();
+  });
+
+  var last = null;
+  try { last = JSON.parse(localStorage.getItem("brt_fare") || "null"); } catch (e) { last = null; }
+  if (last && last.f && last.t) { fFrom.value = last.f; fTo.value = last.t; if (fFrom.value && fTo.value) render(); }
 })();
 </script>
 </body>
