@@ -246,6 +246,7 @@ main{max-width:1080px;margin:0 auto;padding:16px 14px calc(92px + env(safe-area-
 .ticket-body .fare-line .ic{width:16px;height:16px;color:var(--brand-2);margin-top:4px;flex:none}
 .ticket-body .fare-line b{font-weight:800;color:var(--ink)}
 .ticket-note{font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:10px}
+.ticket-foot-note{font-size:.74rem;color:var(--muted);line-height:1.7;margin:2px 4px 12px;text-align:center}
 @media(prefers-reduced-motion:reduce){.ticket,.ticket-stamp{animation:none!important}}
 .fare-oos{background:#fdecea;border:1px solid #f3c3bd;color:#b3261e;border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700;line-height:1.7;margin-top:10px}
 .fare-oos.ok{background:var(--ok-soft);border-color:#b9e6d1;color:#0b5f42}
@@ -689,9 +690,8 @@ body.trip-active{overflow:hidden}
     <div class="card">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> رحلة من محطة لمحطة</h2>
       <p class="subtitle">تخطيط سريع — العدد يشمل محطة الركوب ومحطة النزول</p>
-      <div class="planner-row">
+      <div class="planner-row" style="grid-template-columns:1fr 1fr">
         <div class="field"><label for="fromStation">محطة البداية</label><select id="fromStation"></select></div>
-        <button type="button" class="swap-btn" id="swapBtn" title="تبديل" aria-label="تبديل المحطات"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
         <div class="field"><label for="toStation">محطة النزول</label><select id="toStation"></select></div>
       </div>
       <button type="button" class="calc-btn" id="calcBtn">احسب الرحلة</button>
@@ -727,9 +727,8 @@ body.trip-active{overflow:hidden}
     <p class="section-desc">اختار محطة القيام ومحطة النزول، ويطلعلك سعر التذكرة والزمن المتوقع وعدد المحطات — بنفس حساب «ابدأ رحلتك».</p>
 
     <div class="card">
-      <div class="planner-row">
+      <div class="planner-row" style="grid-template-columns:1fr 1fr">
         <div class="field"><label for="fareFrom">محطة القيام</label><select id="fareFrom"></select></div>
-        <button type="button" class="swap-btn" id="fareSwap" title="عكس الاتجاه" aria-label="عكس الاتجاه"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
         <div class="field"><label for="fareTo">محطة النزول</label><select id="fareTo"></select></div>
       </div>
       <button type="button" class="calc-btn" id="fareCalc">احسب التذكرة</button>
@@ -963,6 +962,7 @@ body.trip-active{overflow:hidden}
       sp.className = "rip"; sp.style.cssText = `width:${d}px;height:${d}px;left:${ev.clientX - r.left - d/2}px;top:${ev.clientY - r.top - d/2}px`;
       t.appendChild(sp); setTimeout(() => sp.remove(), 650);
     });
+    const arNum = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
     const oosBadge = s => isOOS(s) ? '<span class="oos-badge">خارج الخدمة</span>' : '';
 
     // count = عدد المحطات بما فيها الركوب والنزول
@@ -1023,12 +1023,6 @@ body.trip-active{overflow:hidden}
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ===== Swap =====
-    document.getElementById("swapBtn").addEventListener("click", () => {
-      const a = fromSelect.value;
-      fromSelect.value = toSelect.value;
-      toSelect.value = a;
-    });
 
     // ===== Calculate =====
     document.getElementById("calcBtn").addEventListener("click", () => { window.__brtReady = true; calculate(); });
@@ -1521,7 +1515,7 @@ body.trip-active{overflow:hidden}
 
     var serial = ((a * 137 + b * 89) % 9000) + 1000;
     var oosHtml = oos.length
-      ? '<div class="fare-oos">على الطريق ' + oos.length + ' محطة خارج الخدمة: ' + oos.map(function (x) { return x.name; }).join("، ") + ' — التذكرة لسه محسوبة على عدد المحطات زي ما هي.</div>'
+      ? '<div class="fare-oos">⚠️ على الطريق ' + arNum(oos.length) + ' محطة خارج الخدمة: ' + oos.map(function (x) { return x.name; }).join("، ") + '</div>'
       : '<div class="fare-oos ok">مفيش محطات خارج الخدمة على الطريق ده.</div>';
 
     res.innerHTML =
@@ -1545,7 +1539,8 @@ body.trip-active{overflow:hidden}
           '<p class="ticket-note">الحساب: ' + stops + ' محطة → شريحة ' + fare + ' جنيه، و' + (stops - 1) + ' فاصل × ٢.٧٥ دقيقة ≈ ' + time + ' دقيقة. التعريفة شرائح ثابتة بالعدد مش بالمسافة، والزمن تقريبي وممكن يتأثر بالزحمة.<br>' +
           'التذكرة دي شكل توضيحي داخل التطبيق لحساب السعر — مش تذكرة رسمية ولا صادرة من أي جهة.</p>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      '<p class="ticket-foot-note">الخط حاليًا مرحلتان مفتوحتان، والرحلة رايح جاي على نفس المسار.</p>';
 
     var numEl = document.getElementById("farePriceNum");
     if (numEl) {
@@ -1565,11 +1560,6 @@ body.trip-active{overflow:hidden}
   }
 
   $("fareCalc").addEventListener("click", function () { save(); render(); });
-  $("fareSwap").addEventListener("click", function () {
-    var a = fFrom.value, b = fTo.value;
-    if (!a || !b) { msg.textContent = "اختار المحطتين الأول عشان تعكس الاتجاه."; return; }
-    fFrom.value = b; fTo.value = a; save(); render();
-  });
 
   var last = null;
   try { last = JSON.parse(localStorage.getItem("brt_fare") || "null"); } catch (e) { last = null; }
