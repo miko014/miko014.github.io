@@ -474,6 +474,35 @@ footer a{font-weight:800}
 html{transition:background-color .25s ease}
 body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-card{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 
+/* fare inquiry */
+.hero-alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;
+  min-height:46px;border-radius:14px;border:1.5px solid var(--mint-line);background:var(--mint-soft);
+  color:var(--accent-ink);font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+.hero-alt:active{transform:scale(.99)}
+.hero-alt .ic{width:18px;height:18px;stroke-width:2}
+.fare-card{background:var(--card);border:1.5px solid var(--mint-line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);padding:18px 16px;margin-bottom:13px}
+.fare-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed var(--line-2)}
+.fare-top .lbl{font-size:.78rem;font-weight:800;color:var(--muted)}
+.fare-price{font-size:2.05rem;font-weight:800;line-height:1.1;color:var(--mint)}
+.fare-price small{font-size:.85rem;font-weight:800;color:var(--muted);margin-inline-start:4px}
+.fare-route{font-size:.95rem;font-weight:800;line-height:1.6;margin-bottom:10px}
+.fare-route span{color:var(--mint)}
+.fare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fare-cell{background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:var(--r-md);padding:9px 10px;text-align:center}
+.fare-cell small{display:block;font-size:.66rem;font-weight:800;color:var(--muted);margin-bottom:2px}
+.fare-cell b{font-size:1.02rem;font-weight:800;color:var(--strong-ink)}
+.fare-line{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.65;
+  color:var(--ink-2);padding:6px 0;border-top:1px solid var(--line)}
+.fare-line:first-of-type{border-top:0}
+.fare-line .ic{width:16px;height:16px;color:var(--mint);margin-top:4px;flex:none}
+.fare-line b{font-weight:800;color:var(--ink)}
+.fare-oos{background:var(--danger-soft);border:1px solid var(--danger-line);border-radius:var(--r-md);
+  padding:9px 11px;font-size:.82rem;font-weight:700;color:var(--danger);line-height:1.7;margin-top:10px}
+.fare-oos.ok{background:var(--mint-soft);border-color:var(--mint-line);color:var(--accent-ink)}
+.fare-note{font-size:.74rem;color:var(--muted);line-height:1.7;margin-top:10px}
+
 /* facebook banner */
 .fb-cta{display:flex;align-items:center;gap:11px;text-decoration:none;margin-bottom:13px;
   background:linear-gradient(135deg,rgba(61,220,151,.12),rgba(61,220,151,.03));
@@ -513,6 +542,7 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
   <symbol id="b-list" viewBox="0 0 24 24"><path d="M11 4v16"/><circle cx="11" cy="7" r="2"/><circle cx="11" cy="12" r="2"/><circle cx="11" cy="17" r="2"/><path d="M15 7h5M15 12h5M15 17h5"/></symbol>
   <symbol id="b-tools" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.3M12 18.8v2.3M4.6 12H2.3M21.7 12h-2.3M6.4 6.4 4.8 4.8M19.2 19.2l-1.6-1.6M17.6 6.4l1.6-1.6M4.8 19.2l1.6-1.6"/></symbol>
   <symbol id="b-phone" viewBox="0 0 24 24"><rect x="6.8" y="2.6" width="10.4" height="18.8" rx="2.6"/><path d="M10.4 18.4h3.2"/></symbol>
+  <symbol id="b-ticket" viewBox="0 0 24 24"><path d="M4 8.4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a1.9 1.9 0 0 0 0 3.8v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a1.9 1.9 0 0 0 0-3.8v-2Z"/><path d="M9.7 6.6v10.8" stroke-dasharray="2 2.4"/></symbol>
   <symbol id="b-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></symbol>
   <symbol id="b-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.7v2.2M12 19.1v2.2M4.7 12H2.5M21.5 12h-2.2M6.3 6.3 4.7 4.7M19.3 19.3l-1.6-1.6M17.7 6.3l1.6-1.6M4.7 19.3l1.6-1.6"/></symbol>
   <symbol id="b-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.92 3.77-3.92 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.9h2.78l-.45 2.9h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></symbol>
@@ -549,7 +579,7 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
       <div class="hours-strip" role="note">
         <svg class="ic" aria-hidden="true"><use href="#b-clock"/></svg>
         <div>
-          <b>المواعيد حاليًا مؤقتة: من ٥ ص حتى ١١ م</b>
+          <b>المواعيد حاليًا مؤقتة: من ٦ ص حتى ١٠ م</b>
           <span>لحين استكمال المحطات الباقية. خارج الخدمة حاليًا: زهراء المعادي، الأوتوستراد، المنصورية، زويل، المتحف المصري الكبير.</span>
         </div>
       </div>
@@ -569,6 +599,10 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
         <button type="button" class="start-btn" id="openSetupBtn">
           <svg class="ic" aria-hidden="true"><use href="#b-bus"/></svg>
           ابدأ رحلتك
+        </button>
+        <button type="button" class="hero-alt" id="openFareBtn">
+          <svg class="ic" aria-hidden="true"><use href="#b-ticket"/></svg>
+          استعلام عن سعر التذكرة
         </button>
       </div>
 
@@ -647,6 +681,31 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
       </table>
     </section>
 
+    <!-- ===== FARE INQUIRY ===== -->
+    <section class="view" id="view-fare">
+      <h2 class="sec-title">استعلام عن سعر التذكرة</h2>
+      <p class="sec-desc">اختار محطة القيام ومحطة النزول، ويطلعلك سعر التذكرة والزمن المتوقع وعدد المحطات — بنفس حساب «ابدأ رحلتك».</p>
+
+      <div class="card">
+        <div class="fld">
+          <label for="fareFrom">محطة القيام</label>
+          <select id="fareFrom"></select>
+        </div>
+        <div class="fld">
+          <label for="fareTo">محطة النزول</label>
+          <select id="fareTo"></select>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-mini" id="fareCalc">احسب التذكرة</button>
+          <button type="button" class="btn btn-mini alt" id="fareSwap">عكس الاتجاه</button>
+        </div>
+        <div class="msg" id="fareMsg" role="alert"></div>
+        <p class="note-sm">التعريفة شرائح ثابتة حسب عدد المحطات اللي بتقطعها (شامل محطة الركوب ومحطة النزول) — نفس جدول «شرائح أسعار التذاكر» في تبويب المحطات، مش محسوبة بالمسافة.</p>
+      </div>
+
+      <div id="fareResult"></div>
+    </section>
+
     <!-- ===== DONATE ===== -->
     <section class="view" id="view-donate">
       <div class="donate-hero">
@@ -707,6 +766,10 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
     <button type="button" class="tab" data-view="stations">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-list"/></svg>
       المحطات
+    </button>
+    <button type="button" class="tab" data-view="fare">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-ticket"/></svg>
+      التذكرة
     </button>
     <button type="button" class="tab donate" data-view="donate">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-heart"/></svg>
@@ -954,6 +1017,101 @@ $("stationSearch").addEventListener("input", e => renderStations(e.target.value)
   const est = STATIONS.filter(s => s.src === "e").length;
   $("coordNote").textContent = `مواقع ${STATIONS.length - est} محطة مؤكدة من خرائط جوجل` +
     (est ? `، و${est} موقعها تقديري على مسار الدائري (ممكن يبعد كم) ومعلّمة «تقديري»` : "") + ".";
+})();
+
+/* ================= استعلام عن سعر التذكرة ================= */
+/* نفس دالة المسار ونفس شرائح الأجرة ونفس حساب الوقت المستخدمين في «ابدأ رحلتك» */
+(function(){
+  const fFrom = $("fareFrom"), fTo = $("fareTo"), box = $("fareResult"), msg = $("fareMsg");
+  const opts = STATIONS.map(s => `<option value="${s.id}">${s.id}. ${s.name}</option>`).join("");
+  fFrom.innerHTML = '<option value="">اختار محطة القيام</option>' + opts;
+  fTo.innerHTML = '<option value="">اختار محطة النزول</option>' + opts;
+
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem("brt-fare") || "null"); } catch (e) { last = null; }
+
+  function save(){
+    try { localStorage.setItem("brt-fare", JSON.stringify({ from: fFrom.value, to: fTo.value })); } catch (e) {}
+  }
+
+  function routeDistance(path){
+    let d = 0;
+    for (let i = 1; i < path.length; i++) d += havM(path[i-1].lat, path[i-1].lon, path[i].lat, path[i].lon);
+    return d;
+  }
+
+  function render(){
+    const a = parseInt(fFrom.value, 10), b = parseInt(fTo.value, 10);
+    msg.textContent = "";
+    if (!a || !b) { msg.textContent = "اختار محطة القيام ومحطة النزول الأول."; return; }
+    if (a === b) { box.innerHTML = ""; msg.textContent = "محطة القيام ومحطة النزول لازم يكونوا مختلفين."; return; }
+
+    const path = pathOf(a, b);              // نفس مسار «ابدأ رحلتك»
+    const stations = path.length;           // شامل الركوب والنزول
+    const price = fareFor(stations);        // نفس شرائح التعريفة
+    const mins = etaFor(stations - 1);      // نفس حساب الزمن
+    const dist = routeDistance(path);
+    const oos = path.filter(isOOS);
+    const from = byId(a), to = byId(b);
+    const dirTxt = a < b
+      ? "تصاعدي — ناحية " + byId(STATIONS.length).name
+      : "تنازلي — ناحية " + byId(1).name;
+    const xfers = []
+      .concat((from.x || []).map(n => from.name + ": " + n))
+      .concat((to.x || []).map(n => to.name + ": " + n));
+
+    const oosHtml = oos.length
+      ? `<div class="fare-oos">⚠️ على الطريق ${oos.length} محطة خارج الخدمة: ${oos.map(s => s.name).join("، ")} — التذكرة لسه محسوبة على عدد المحطات، بس نزّل قبلها أو بعدها.</div>`
+      : `<div class="fare-oos ok">✓ مفيش محطات خارج الخدمة على الطريق ده.</div>`;
+
+    box.innerHTML = `
+      <div class="fare-card">
+        <div class="fare-top">
+          <div>
+            <div class="lbl">سعر التذكرة</div>
+            <div class="fare-price">${price}<small>جنيه</small></div>
+          </div>
+          <div style="text-align:left">
+            <div class="lbl">الزمن المتوقع</div>
+            <div class="fare-price">${mins}<small>دقيقة</small></div>
+          </div>
+        </div>
+        <div class="fare-route">من <span>${from.name}</span> إلى <span>${to.name}</span></div>
+        <div class="fare-grid">
+          <div class="fare-cell"><small>عدد المحطات</small><b>${stations}</b></div>
+          <div class="fare-cell"><small>مسافة المسار (تقريبي)</small><b>${distTxt(dist)}</b></div>
+        </div>
+        <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-route"/></svg><div><b>اتجاه الرحلة:</b> ${dirTxt}</div></div>
+        <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-pin"/></svg><div><b>محطة القيام:</b> ${from.area} — ${from.entry || ""}${from.src === "e" ? " (موقع تقديري)" : ""}</div></div>
+        <div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-list"/></svg><div><b>محطة النزول:</b> ${to.area}${to.src === "e" ? " (موقع تقديري)" : ""}</div></div>
+        ${xfers.length ? `<div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#b-tools"/></svg><div><b>تبادليات:</b> ${xfers.join(" · ")}</div></div>` : ""}
+        ${oosHtml}
+        <p class="fare-note">الحساب: ${stations} محطة → شريحة ${price} جنيه، و${stations - 1} فاصل × ٢.٧٥ دقيقة ≈ ${mins} دقيقة. التعريفة شرائح ثابتة بالعدد مش بالمسافة، والزمن تقريبي وممكن يتأثر بالزحمة.</p>
+        <button type="button" class="btn btn-go" id="fareStartBtn" style="margin-top:12px">
+          <svg class="ic" aria-hidden="true"><use href="#b-bus"/></svg>
+          ابدأ الرحلة بالخط ده
+        </button>
+      </div>`;
+
+    const btn = $("fareStartBtn");
+    if (btn) btn.addEventListener("click", () => beginTrip(a, b));
+  }
+
+  $("fareCalc").addEventListener("click", () => { save(); render(); });
+  $("fareSwap").addEventListener("click", () => {
+    const a = fFrom.value, b = fTo.value;
+    if (!a || !b) { msg.textContent = "اختار المحطتين الأول عشان تعكس الاتجاه."; return; }
+    fFrom.value = b; fTo.value = a; save(); render();
+  });
+  $("openFareBtn").addEventListener("click", () => {
+    showView("fare");
+    $("fareFrom").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  if (last && last.from && last.to) {
+    fFrom.value = last.from; fTo.value = last.to;
+    if (fFrom.value && fTo.value) render();
+  }
 })();
 
 /* ================= أقرب محطة + تتبع عام ================= */
@@ -1244,17 +1402,6 @@ $("tpEnd").addEventListener("click", () => {
   };
 })();
 
-</script>
-<!-- عدّاد زيارات مجهول الهوية — GoatCounter (بدون كوكيز) -->
-<script data-goatcounter="https://brtmasr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>
-(function () {
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a.apk-btn') : null;
-    if (!a || !window.goatcounter || !window.goatcounter.count) return;
-    window.goatcounter.count({ path: 'apk-download-brt-night', title: 'APK download (brt-night)', event: true });
-  }, true);
-})();
 </script>
 </body>
 </html>
