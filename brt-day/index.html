@@ -1408,5 +1408,16 @@ body.trip-active{overflow:hidden}
 })();
 
 </script>
+<!-- عدّاد زيارات مجهول الهوية — GoatCounter (بدون كوكيز) -->
+<script data-goatcounter="https://brtmasr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.apk-btn') : null;
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({ path: 'apk-download-brt-day', title: 'APK download (brt-day)', event: true });
+  }, true);
+})();
+</script>
 </body>
 </html>
