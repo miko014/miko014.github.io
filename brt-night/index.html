@@ -531,6 +531,7 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
 .ticket-cut .cut-r{inset-inline-end:-12px}
 .ticket-body{position:relative;z-index:1}
 .ticket-note{font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:10px}
+.ticket-foot-note{font-size:.74rem;color:var(--muted);line-height:1.7;margin:2px 4px 13px;text-align:center}
 @media(prefers-reduced-motion:reduce){
   .ticket,.ticket-stamp{animation:none!important}
 }
@@ -727,10 +728,7 @@ body,.card,.hero,.tabbar,.topbar,.st-item,.cell,.tstat,.sheet,.reason,.donate-ca
           <label for="fareTo">محطة النزول</label>
           <select id="fareTo"></select>
         </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-mini" id="fareCalc">احسب التذكرة</button>
-          <button type="button" class="btn btn-mini alt" id="fareSwap">عكس الاتجاه</button>
-        </div>
+        <button type="button" class="btn btn-go" id="fareCalc">احسب التذكرة</button>
         <div class="msg" id="fareMsg" role="alert"></div>
         <p class="note-sm">التعريفة شرائح ثابتة حسب عدد المحطات اللي بتقطعها (شامل محطة الركوب ومحطة النزول) — نفس جدول «شرائح أسعار التذاكر» في تبويب المحطات، مش محسوبة بالمسافة.</p>
       </div>
@@ -970,6 +968,7 @@ const isOOS = s => !!s && OOS_IDS.indexOf(s.id) !== -1;
       sp.className = "rip"; sp.style.cssText = `width:${d}px;height:${d}px;left:${ev.clientX - r.left - d/2}px;top:${ev.clientY - r.top - d/2}px`;
       t.appendChild(sp); setTimeout(() => sp.remove(), 650);
     });
+const arNum = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const oosBadge = s => isOOS(s) ? '<span class="oos-tag">خارج الخدمة</span>' : '';
 const ARRIVE_M = 150;      // مسافة اعتبار الوصول للمحطة (متر)
 const FAR_M = 3000;        // أبعد من كده يعتبر خارج المسار
@@ -1093,7 +1092,7 @@ $("stationSearch").addEventListener("input", e => renderStations(e.target.value)
       .concat((to.x || []).map(n => to.name + ": " + n));
 
     const oosHtml = oos.length
-      ? `<div class="fare-oos">⚠️ على الطريق ${oos.length} محطة خارج الخدمة: ${oos.map(s => s.name).join("، ")} — التذكرة لسه محسوبة على عدد المحطات، بس نزّل قبلها أو بعدها.</div>`
+      ? `<div class="fare-oos">⚠️ على الطريق ${arNum(oos.length)} محطة خارج الخدمة: ${oos.map(s => s.name).join("، ")}</div>`
       : `<div class="fare-oos ok">✓ مفيش محطات خارج الخدمة على الطريق ده.</div>`;
 
     const serial = ((a * 137 + b * 89) % 9000) + 1000;
@@ -1134,7 +1133,8 @@ $("stationSearch").addEventListener("input", e => renderStations(e.target.value)
             ابدأ الرحلة بالخط ده
           </button>
         </div>
-      </div>`;
+      </div>
+      <p class="ticket-foot-note">الخط حاليًا مرحلتان مفتوحتان، والرحلة رايح جاي على نفس المسار.</p>`;
 
     const numEl = $("farePriceNum");
     if (numEl) {
@@ -1155,11 +1155,6 @@ $("stationSearch").addEventListener("input", e => renderStations(e.target.value)
   }
 
   $("fareCalc").addEventListener("click", () => { save(); render(); });
-  $("fareSwap").addEventListener("click", () => {
-    const a = fFrom.value, b = fTo.value;
-    if (!a || !b) { msg.textContent = "اختار المحطتين الأول عشان تعكس الاتجاه."; return; }
-    fFrom.value = b; fTo.value = a; save(); render();
-  });
   $("openFareBtn").addEventListener("click", () => {
     showView("fare");
     $("fareFrom").scrollIntoView({ behavior: "smooth", block: "nearest" });
