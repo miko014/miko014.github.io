@@ -1,5 +1,5 @@
-/* BRT service worker — brt-unified-v1 */
-const CACHE = 'brt-unified-v1';
+/* BRT service worker — brt-unified-v2 */
+const CACHE = 'brt-unified-v2';
 const ASSETS = [
   './',
   './index.html',
