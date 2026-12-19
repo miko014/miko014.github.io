@@ -203,6 +203,50 @@ main{max-width:1080px;margin:0 auto;padding:16px 14px calc(92px + env(safe-area-
 .extra-row .tbtn{width:100%}
 
 /* ===== stations ===== */
+.ticket{position:relative;background:#fff;border:1.5px solid var(--brand-soft);border-radius:18px;
+  box-shadow:0 12px 28px -20px rgba(10,34,43,.6);padding:14px 16px 16px;overflow:hidden;
+  animation:ticketIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ticketIn{from{opacity:0;transform:translateY(20px) rotate(-1.8deg) scale(.975)}to{opacity:1;transform:none}}
+.ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.ticket-brand{display:flex;align-items:center;gap:8px}
+.ticket-logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,var(--amber),#e0a01a);color:var(--amber-ink)}
+.ticket-logo .ic{width:19px;height:19px}
+.ticket-brand b{display:block;font-size:.95rem;font-weight:800;line-height:1.25}
+.ticket-brand small{display:block;font-size:.66rem;color:var(--muted);font-weight:700;line-height:1.3}
+.ticket-serial{flex:none;text-align:center;font-size:.55rem;font-weight:800;color:var(--muted);
+  border:1px dashed var(--line);border-radius:9px;padding:3px 8px;line-height:1.35}
+.ticket-serial b{display:block;font-size:.78rem;color:var(--ink);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.ticket-price{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 2px;position:relative;z-index:1}
+.ticket-price .num{font-size:3rem;font-weight:800;line-height:1;color:var(--brand-2);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ticket-price small{font-size:.95rem;font-weight:800;color:var(--muted)}
+.ticket-sub{text-align:center;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:10px;position:relative;z-index:1}
+.ticket-sub b{color:var(--ink);font-weight:800}
+.ticket-route{text-align:center;font-size:.96rem;font-weight:800;line-height:1.6;position:relative;z-index:1}
+.ticket-route b{color:var(--brand-2)}
+.ticket-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:9px;position:relative;z-index:1}
+.ticket-meta span{font-size:.66rem;font-weight:800;color:var(--brand);background:var(--brand-soft);
+  border:1px solid #cfe6e8;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ticket-stamp{position:absolute;top:66px;inset-inline-start:12px;width:74px;height:74px;border-radius:50%;
+  border:2.5px double var(--amber);color:#b8770a;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;text-align:center;font-size:.5rem;font-weight:800;line-height:1.25;
+  transform:rotate(-13deg);opacity:.42;pointer-events:none;z-index:0;
+  animation:stampIn .5s cubic-bezier(.2,.8,.2,1) .3s both}
+.ticket-stamp b{font-size:.58rem;font-weight:800}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-13deg) scale(1.8)}
+  60%{opacity:.55;transform:rotate(-13deg) scale(.93)}100%{opacity:.42;transform:rotate(-13deg) scale(1)}}
+.ticket-cut{position:relative;margin:14px -16px 12px;border-top:2px dashed var(--line);height:0}
+.ticket-cut i{position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--bg);display:block}
+.ticket-cut .cut-l{inset-inline-start:-12px}
+.ticket-cut .cut-r{inset-inline-end:-12px}
+.ticket-body{position:relative;z-index:1}
+.ticket-body .fare-line{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.65;
+  color:var(--ink-2);padding:6px 0;border-top:1px solid var(--line-2)}
+.ticket-body .fare-line:first-child{border-top:0}
+.ticket-body .fare-line .ic{width:16px;height:16px;color:var(--brand-2);margin-top:4px;flex:none}
+.ticket-body .fare-line b{font-weight:800;color:var(--ink)}
+.ticket-note{font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.ticket,.ticket-stamp{animation:none!important}}
 .fare-oos{background:#fdecea;border:1px solid #f3c3bd;color:#b3261e;border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700;line-height:1.7;margin-top:10px}
 .fare-oos.ok{background:var(--ok-soft);border-color:#b9e6d1;color:#0b5f42}
 .section-title{font-size:1.24rem;font-weight:800;margin:6px 2px 2px}
@@ -691,17 +735,7 @@ body.trip-active{overflow:hidden}
       <button type="button" class="calc-btn" id="fareCalc">احسب التذكرة</button>
       <div class="gps-msg" id="fareMsg" role="alert"></div>
 
-      <div class="result" id="fareResult">
-        <div class="result-header">
-          <div class="result-chip fare"><div class="value" id="farePrice">—</div><div class="label">جنيه — سعر التذكرة</div></div>
-          <div class="result-chip"><div class="value" id="fareTime">—</div><div class="label">دقيقة تقريباً</div></div>
-          <div class="result-chip"><div class="value" id="fareStops">—</div><div class="label">محطة (ركوب + نزول)</div></div>
-          <div class="result-chip dist-chip"><div class="value" id="fareDist">—</div><div class="label">كم — مسافة المسار (تقريبي)</div></div>
-        </div>
-        <div class="direction-note" id="fareDir"></div>
-        <div id="fareOos"></div>
-        <p class="small-note" id="fareNote" style="margin-top:10px"></p>
-      </div>
+      <div class="result" id="fareResult"></div>
 
       <p class="small-note" style="margin-top:10px">التعريفة شرائح ثابتة حسب عدد المحطات اللي بتقطعها (شامل محطة الركوب ومحطة النزول) — نفس جدول «شرائح أسعار التذاكر» في تبويب المحطات، مش محسوبة بالمسافة.</p>
     </div>
@@ -1485,15 +1519,47 @@ body.trip-active{overflow:hidden}
     }
     if (!ok) dist = null;
 
-    $("farePrice").textContent = fare;
-    $("fareTime").textContent = time;
-    $("fareStops").textContent = stops;
-    $("fareDist").textContent = dist === null ? "—" : (dist / 1000).toFixed(1);
-    $("fareDir").innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg> الاتجاه: من ' + from.name + ' ← نحو ' + to.name + (a < b ? " (تصاعدي)" : " (تنازلي)");
-    $("fareOos").innerHTML = oos.length
-      ? '<div class="fare-oos">على الطريق ' + oos.length + ' محطة خارج الخدمة: ' + oos.map(function (s) { return s.name; }).join("، ") + ' — التذكرة محسوبة على عدد المحطات زي ما هي.</div>'
+    var serial = ((a * 137 + b * 89) % 9000) + 1000;
+    var oosHtml = oos.length
+      ? '<div class="fare-oos">على الطريق ' + oos.length + ' محطة خارج الخدمة: ' + oos.map(function (x) { return x.name; }).join("، ") + ' — التذكرة لسه محسوبة على عدد المحطات زي ما هي.</div>'
       : '<div class="fare-oos ok">مفيش محطات خارج الخدمة على الطريق ده.</div>';
-    $("fareNote").textContent = "الحساب: " + stops + " محطة → شريحة " + fare + " جنيه، و" + (stops - 1) + " فاصل × ٢.٧٥ دقيقة ≈ " + time + " دقيقة. الزمن تقريبي وممكن يتأثر بالزحمة.";
+
+    res.innerHTML =
+      '<div class="ticket">' +
+        '<div class="ticket-head">' +
+          '<div class="ticket-brand"><span class="ticket-logo"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg></span>' +
+            '<div><b>BRT مصر</b><small>تذكرة رحلة</small></div></div>' +
+          '<div class="ticket-serial">رقم<b>' + serial + '</b></div>' +
+        '</div>' +
+        '<div class="ticket-price"><span class="num" id="farePriceNum">0</span><small>جنيه</small></div>' +
+        '<div class="ticket-sub">الزمن المتوقع <b>' + time + '</b> دقيقة · <b>' + stops + '</b> محطة</div>' +
+        '<div class="ticket-route">من <b>' + from.name + '</b> إلى <b>' + to.name + '</b></div>' +
+        '<div class="ticket-meta"><span>من ' + from.name + ' ← نحو ' + to.name + (a < b ? " (تصاعدي)" : " (تنازلي)") + '</span>' +
+          '<span>' + (dist === null ? "—" : (dist / 1000).toFixed(1) + ' كم') + ' على المسار</span></div>' +
+        '<div class="ticket-stamp" aria-hidden="true"><b>BRT مصر</b><span>تذكرة توضيحية</span></div>' +
+        '<div class="ticket-cut" aria-hidden="true"><i class="cut-l"></i><i class="cut-r"></i></div>' +
+        '<div class="ticket-body">' +
+          '<div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div><b>محطة القيام:</b> ' + from.area + ' — ' + (from.entry || "") + (from.src === "e" ? " (موقع تقديري)" : "") + '</div></div>' +
+          '<div class="fare-line"><svg class="ic" aria-hidden="true"><use href="#i-stations"/></svg><div><b>محطة النزول:</b> ' + to.area + (to.src === "e" ? " (موقع تقديري)" : "") + '</div></div>' +
+          oosHtml +
+          '<p class="ticket-note">الحساب: ' + stops + ' محطة → شريحة ' + fare + ' جنيه، و' + (stops - 1) + ' فاصل × ٢.٧٥ دقيقة ≈ ' + time + ' دقيقة. التعريفة شرائح ثابتة بالعدد مش بالمسافة، والزمن تقريبي وممكن يتأثر بالزحمة.<br>' +
+          'التذكرة دي شكل توضيحي داخل التطبيق لحساب السعر — مش تذكرة رسمية ولا صادرة من أي جهة.</p>' +
+        '</div>' +
+      '</div>';
+
+    var numEl = document.getElementById("farePriceNum");
+    if (numEl) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { numEl.textContent = fare; }
+      else {
+        var t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 420);
+          numEl.textContent = Math.round(fare * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+    }
 
     res.classList.add("show");
   }
