@@ -30,6 +30,14 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  // version.json: من الشبكة دايماً (مش من الكاش) عشان شريط التحديث يبقى دقيق
+  if (new URL(req.url).pathname.replace(/\/$/, '').endsWith('/version.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).catch(() => new Response('', { status: 504 }))
+    );
+    return;
+  }
+
   // صفحات: من الشبكة الأول (عشان أي تحديث ينزل لوحده)، ولو مفيش نت من الكاش
   if (req.mode === 'navigate') {
     event.respondWith(

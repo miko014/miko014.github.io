@@ -7,7 +7,7 @@
 <script>(function(){var t="night";try{var v=localStorage.getItem("brt-theme");if(v==="day"||v==="night")t=v;}catch(e){}
 document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta name="description" content="دليلك على الطريق الدائري — ٣٢ محطة، أقرب محطة ليك بالـGPS، وتتبع رحلتك محطة بمحطة." />
-<title>BRT مصر — دليلك على الطريق الدائري</title>
+<title>BRT مصر — دليلك على الطريق الدائري (٣٢ محطة)</title>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
@@ -284,6 +284,19 @@ footer a{font-weight:800}
 .tab svg{width:23px;height:23px}
 .tab.on{color:var(--mint);background:var(--mint-soft)}
 .tab.donate.on{color:var(--amber);background:var(--amber-soft)}
+
+/* شريط «فيه تحديث جديد» */
+.upd-bar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:75;
+  display:none;align-items:center;gap:10px;padding:11px 14px;text-decoration:none;
+  background:linear-gradient(120deg,var(--amber),#e0a01a);color:var(--amber-ink);
+  border-top:1px solid rgba(0,0,0,.14);box-shadow:0 -14px 28px -20px #000}
+.upd-bar.on{display:flex}
+.upd-bar .ic{width:20px;height:20px;stroke-width:2.2}
+.upd-bar .txt{display:flex;flex-direction:column;line-height:1.35;flex:1;min-width:0}
+.upd-bar b{font-size:.95rem;font-weight:900}
+.upd-bar small{font-size:.72rem;font-weight:700;opacity:.85}
+.upd-bar .chev{flex:none;opacity:.85;width:18px;height:18px}
+body.has-upd .app{padding-bottom:calc(88px + 58px + env(safe-area-inset-bottom,0px))}
 
 /* trip */
 .trip{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;overflow-y:auto}
@@ -999,6 +1012,13 @@ html[data-theme="day"] .reason .ri{background:linear-gradient(160deg,#eaf5f6,#f8
       ادعم
     </button>
   </nav>
+
+  <!-- شريط «فيه تحديث جديد»: بيظهر بس لما يكون فيه إصدار أحدث، ومش بيظهر خالص في نسخة الأوفلاين -->
+  <a class="upd-bar" id="updBar" href="https://mohamed-elsayed-m.blogspot.com/p/brt.html" target="_blank" rel="noopener noreferrer" hidden>
+    <svg class="ic" aria-hidden="true"><use href="#b-download"/></svg>
+    <span class="txt"><b>فيه تحديث جديد</b><small>اضغط للتحميل والتثبيت فوق النسخة القديمة</small></span>
+    <svg class="ic chev" aria-hidden="true"><use href="#b-chev"/></svg>
+  </a>
 </div>
 
 <!-- ===== TRIP SCREEN ===== -->
@@ -1647,6 +1667,53 @@ $("tpEnd").addEventListener("click", () => {
   };
 })();
 
+</script>
+<script>
+/* ===== شريط «فيه تحديث جديد» =====
+   الأونلاين: بيقرا version.json ويقارن رقم الإصدار، ولو فيه أحدث بيظهر الشريط.
+   الأوفلاين (الـAPK): مفيش أي طلب شبكة خالص - الشيك بيخرج قبل أي fetch.
+   لو مفيش نت: مفيش رسالة خطأ، الشريط بيفضل مخفي. */
+(function () {
+  var APP_VERSION_CODE = 4;                 /* 1.1.2 */
+  var UPDATE_PAGE = "https://mohamed-elsayed-m.blogspot.com/p/brt.html";
+  var BRT_OFFLINE = false;                  /* BRT-OFFLINE-FLAG */
+  function byId(id) { return document.getElementById(id); }
+  function isOfflineApp() {
+    if (BRT_OFFLINE) return true;
+    if (location.protocol === "file:") return true;
+    if (location.hostname === "appassets.androidplatform.net") return true;
+    return false;
+  }
+  function showUpdate(page) {
+    var bar = byId("updBar");
+    var tabs = document.querySelector(".tabbar");
+    if (!bar) return;
+    if (page) bar.setAttribute("href", page);
+    if (tabs) {
+      var r = tabs.getBoundingClientRect();
+      var h = Math.max(0, window.innerHeight - r.top);
+      if (h > 0) bar.style.bottom = h + "px";
+    }
+    bar.hidden = false;
+    bar.classList.add("on");
+    document.body.classList.add("has-upd");
+  }
+  if (isOfflineApp()) return;                       /* أوفلاين: صفر طلبات شبكة */
+  if (typeof window.fetch !== "function") return;   /* متصفح قديم: نسكت */
+  if (navigator.onLine === false) return;           /* مفيش نت: مفيش رسالة خطأ */
+  function checkVersion() {
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) return;
+        var code = parseInt(j.versionCode, 10);
+        if (isNaN(code) || code <= APP_VERSION_CODE) return;
+        showUpdate(j.page || UPDATE_PAGE);
+      })
+      .catch(function () { /* مفيش نت أو الملف مش موجود: نسكت من غير أي رسالة */ });
+  }
+  window.addEventListener("load", checkVersion);
+})();
 </script>
 </body>
 </html>
